@@ -11,6 +11,7 @@ endef
 
 define BUILD_COMMAND
 	$(MAKE) clean mrproper distclean
+	ln -s configs/$@_defconfig defconfig
 	make $@_defconfig
 	$(MAKE) -j $(shell nproc)
 endef
