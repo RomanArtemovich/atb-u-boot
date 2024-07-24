@@ -1,0 +1,29 @@
+# ATB Das U-Boot
+
+## Dependencies
+```bash
+apt install -y gcc-aarch64-linux-gnu bison flex swig libssl-dev python3-dev python3-setuptools python3-pip 
+pip install pyelftools
+```
+
+## Build command:
+Run it from root of repo
+```bash
+make -f atb/Makefile
+```
+
+## Output
+* idblock = idbloader.img
+* u-boot  = u-boot.itb
+
+### Write to SD/EMMC
+```bash
+dd if=idbloader.img bs=512 seek=64 of=/dev/sdX
+dd if=u-boot.itb bs=512 seek=16384 of=/dev/sdX
+```
+
+### Write to SPI Flash
+```bash
+dd if=idbloader.img bs=512 seek=64 of=/dev/mtdblock0
+dd if=u-boot.itb bs=512 seek=768 of=/dev/mtdblock0
+```
