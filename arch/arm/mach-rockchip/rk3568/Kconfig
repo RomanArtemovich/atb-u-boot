@@ -3,6 +3,12 @@ if ROCKCHIP_RK3568
 choice
 	prompt "RK3568/RK3566 board select"
 
+config TARGET_ATB_RK3568
+	bool "ATB RK3568 board"
+	select BOARD_LATE_INIT
+	help
+	  ATB boards with RK3568 SoC.
+
 config TARGET_EVB_RK3568
 	bool "RK3568 evaluation board"
 	select BOARD_LATE_INIT
@@ -59,6 +65,7 @@ config ROCKCHIP_COMMON_STACK_ADDR
 config TEXT_BASE
 	default 0x00a00000
 
+source "board/atb/atb_rk3568/Kconfig"
 source "board/rockchip/evb_rk3568/Kconfig"
 source "board/anbernic/rgxx3_rk3566/Kconfig"
 source "board/hardkernel/odroid_m1/Kconfig"
