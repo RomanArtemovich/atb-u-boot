@@ -32,9 +32,9 @@
 // "pxe" - boot from server over LAN
 
 #define CUSTOM_BOOT_COMMANDS			\
-	"boot_sd=setenv boot_targets mmc1; bootflow scan\0" \
-	"boot_usb=setenv boot_targets usb; bootflow scan\0" \
-	"boot_pxe=setenv boot_targets pxe; bootflow scan\0"
+	"boot_sd=setenv boot_targets mmc1; bootflow scan -lb\0" \
+	"boot_usb=setenv boot_targets usb; bootflow scan -lb\0" \
+	"boot_pxe=setenv boot_targets pxe; bootflow scan -lb\0"
 
 #define CFG_EXTRA_ENV_SETTINGS			\
 	ENV_MEM_LAYOUT_SETTINGS				\
