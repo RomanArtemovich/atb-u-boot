@@ -1,4 +1,4 @@
-#include "atb-rk3568-mpc-r2-u-boot-binman.dtsi"
+#include "atb-rk3568-u-boot-binman.dtsi"
 
 / {
 	aliases {
