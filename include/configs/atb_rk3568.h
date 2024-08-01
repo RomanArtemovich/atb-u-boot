@@ -28,18 +28,20 @@
 	"stdout=serial,vidconsole\0"		\
 	"stderr=serial,vidconsole\0"
 
-#define BOOT_TARGETS "mmc0 mmc1 nvme scsi usb"
-// "pxe" - boot from server over LAN
+#define BOOT_TARGETS "mmc0 mmc1 nvme scsi usb pxe"
 
-#define CUSTOM_BOOT_COMMANDS			\
-	"boot_sd=setenv boot_targets mmc1; bootflow scan -lb\0" \
-	"boot_usb=setenv boot_targets usb; bootflow scan -lb\0" \
-	"boot_pxe=setenv boot_targets pxe; bootflow scan -lb\0"
+#define CUSTOM_ENV_VARIABLES			\
+	"bootmenu_0=AUTO=bootflow scan\0" \
+	"bootmenu_1=EMMC=setenv boot_targets mmc0; bootflow scan\0" \
+	"bootmenu_2=SD CARD=setenv boot_targets mmc1; bootflow scan\0" \
+	"bootmenu_3=USB=setenv boot_targets usb; bootflow scan\0" \
+	"bootmenu_4=NVME=setenv boot_targets nvme scsi; bootflow scan\0" \
+	"bootmenu_5=PXE=setenv boot_targets pxe; bootflow scan\0"
 
 #define CFG_EXTRA_ENV_SETTINGS			\
 	ENV_MEM_LAYOUT_SETTINGS				\
 	ROCKCHIP_DEVICE_SETTINGS			\
 	"boot_targets=" BOOT_TARGETS "\0"	\
-	CUSTOM_BOOT_COMMANDS
+	CUSTOM_ENV_VARIABLES
 
 #endif // __ATB_RK3568_H
