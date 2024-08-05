@@ -7,6 +7,9 @@
 define EXPORT_VARIABLES
 	export SOURCE_DATE_EPOCH=$(shell git show -s --format=%ct)
 	export CROSS_COMPILE=aarch64-linux-gnu-
+	$(eval TMP := build_tmp)
+	export BL31=$(TMP)/bl31.elf
+	export ROCKCHIP_TPL=$(TMP)/tpl.bin
 endef
 
 define BUILD_COMMAND
@@ -32,9 +35,14 @@ all:
 atb_rk3568_mpc_r2:
 	$(EXPORT_VARIABLES)
 
-	$(eval RK_BIN := atb/rkbin/rk3568)
-	export BL31=$(RK_BIN)/rk3568_bl31_v1.44.elf
-	export ROCKCHIP_TPL=$(RK_BIN)/rk3568_ddr_1560MHz_v1.19.bin
+	$(eval RK_BIN := atb/rkbin/rk356x-linux5.10_release_v1.4.0a)
+	rm -rf $(TMP); mkdir $(TMP)
+	cp $(RK_BIN)/rk3568_bl31_v1.44.elf $(TMP)/bl31.elf
+	cp $(RK_BIN)/rk3568_ddr_1560MHz_v1.19.bin $(TMP)/tpl.bin
+
+	./$(RK_BIN)/ddrbin_tool rk3568 -g $(TMP)/tpl.conf $(TMP)/tpl.bin
+	sed -i 's/uart baudrate=1500000/uart baudrate=115200/g' $(TMP)/tpl.conf
+	./$(RK_BIN)/ddrbin_tool rk3568 $(TMP)/tpl.conf $(TMP)/tpl.bin
 
 	$(BUILD_COMMAND)
 
@@ -43,9 +51,14 @@ atb_rk3568_mpc_r2:
 atb_rk3568_smc_r2:
 	$(EXPORT_VARIABLES)
 
-	$(eval RK_BIN := atb/rkbin/rk3568)
-	export BL31=$(RK_BIN)/rk3568_bl31_v1.44.elf
-	export ROCKCHIP_TPL=$(RK_BIN)/rk3568_ddr_1560MHz_v1.19.bin
+	$(eval RK_BIN := atb/rkbin/rk356x-linux5.10_release_v1.4.0a)
+	rm -rf $(TMP); mkdir $(TMP)
+	cp $(RK_BIN)/rk3568_bl31_v1.44.elf $(TMP)/bl31.elf
+	cp $(RK_BIN)/rk3568_ddr_1560MHz_v1.19.bin $(TMP)/tpl.bin
+
+	./$(RK_BIN)/ddrbin_tool rk3568 -g $(TMP)/tpl.conf $(TMP)/tpl.bin
+	sed -i 's/uart baudrate=1500000/uart baudrate=115200/g' $(TMP)/tpl.conf
+	./$(RK_BIN)/ddrbin_tool rk3568 $(TMP)/tpl.conf $(TMP)/tpl.bin
 
 	$(BUILD_COMMAND)
 
