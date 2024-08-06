@@ -27,6 +27,29 @@
 		regulator-max-microvolt = <5000000>;
 		vin-supply = <&dc_12v>;
 	};
+
+	GNSS_en: GNSS-en {
+		compatible = "regulator-fixed";
+		enable-active-high;
+		gpio = <&gpio4 RK_PA6 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&gnss_en_pin>;
+		regulator-name = "gnss_en_pin";
+		regulator-always-on;
+		regulator-boot-on;
+		startup-delay-us = <100000>;
+	};
+	
+	GNSS_prtrg: GNSS-prtrg {
+		compatible = "regulator-fixed";
+		enable-active-high;
+		gpio = <&gpio4 RK_PB1 GPIO_ACTIVE_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&gnss_prtrg_pin>;
+		regulator-name = "gnss_prtrg_pin";
+		regulator-always-on;
+		regulator-boot-on;
+	};
 };
 
 &pinctrl {
@@ -35,6 +58,18 @@
 			// PMIC_INT_L
 			rockchip,pins = <0 RK_PA3 RK_FUNC_GPIO &pcfg_pull_up>;
 		};
+	};
+	
+	gnss_en_pin: gnss-en-pin {
+		rockchip,pins = <4 RK_PA6 RK_FUNC_GPIO &pcfg_pull_none>;
+	};
+	
+	gnss_prtrg_pin: gnss-prtrg-pin {
+		rockchip,pins = <4 RK_PB1 RK_FUNC_GPIO &pcfg_pull_none>;
+	};
+	
+	gnss_pps_pin: gnss-pps-pin  {
+		rockchip,pins = <4 RK_PB2 RK_FUNC_GPIO &pcfg_pull_none>;
 	};
 };
 
