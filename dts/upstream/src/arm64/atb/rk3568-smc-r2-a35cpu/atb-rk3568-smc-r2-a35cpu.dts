@@ -1,0 +1,84 @@
+/dts-v1/;
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/leds/common.h>
+#include <dt-bindings/pinctrl/rockchip.h>
+
+
+#include "rk3568.dtsi"
+#include "atb-rk3568-smc-r2-a35cpu-connectivity.dtsi"
+#include "atb-rk3568-smc-r2-a35cpu-ethernet.dtsi"
+#include "atb-rk3568-smc-r2-a35cpu-usb.dtsi"
+#include "atb-rk3568-smc-r2-a35cpu-video.dtsi"
+#include "atb-rk3568-smc-r2-a35cpu-pcie.dtsi"
+#include "atb-rk3568-smc-r2-a35cpu-wireless.dtsi"
+#include "atb-rk3568-smc-r2-a35cpu-power.dtsi"
+
+/ {
+	model = "atb-rk3568-smc-r2-a35cpu";
+	compatible = "rockchip,rk3568";
+
+	aliases {
+		ethernet0 = &gmac0;
+		ethernet1 = &gmac1;
+		mmc0 = &sdhci;
+		mmc1 = &sdmmc0;
+		mmc2 = &sdmmc1;
+		mmc3 = &sdmmc2;
+	};
+
+	chosen: chosen {
+		stdout-path = "serial2:115200n8";
+	};
+};
+
+// console
+&uart2 {
+	status = "okay";
+};
+
+// EMMC
+&sdhci {
+	bus-width = <8>;
+	max-frequency = <200000000>;
+	non-removable;
+	pinctrl-names = "default";
+	pinctrl-0 = <&emmc_bus8 &emmc_clk &emmc_cmd &emmc_datastrobe>;
+	vmmc-supply = <&vcc3v3>;
+	vqmmc-supply = <&vcc_1v8>;
+	status = "okay";
+};
+
+// SD Card
+&sdmmc0 {
+	bus-width = <4>;
+	cap-sd-highspeed;
+	cd-gpios = <&gpio0 RK_PA4 GPIO_ACTIVE_LOW>;
+	disable-wp;
+	pinctrl-names = "default";
+	pinctrl-0 = <&sdmmc0_bus4 &sdmmc0_clk &sdmmc0_cmd &sdmmc0_det>;
+	sd-uhs-sdr50;
+	vmmc-supply = <&vcc3v3>;
+	vqmmc-supply = <&vccio_sd>;
+	status = "okay";
+};
+
+&saradc {
+	vref-supply = <&vcca_1v8>;
+	status = "okay";
+};
+
+&tsadc {
+	rockchip,hw-tshut-mode = <1>;
+	rockchip,hw-tshut-polarity = <0>;
+	status = "okay";
+};
+
+&i2c0 {
+	// D14
+	pcf8563: rtc@51 {
+		compatible = "nxp,pcf8563";
+		reg = <0x51>;
+		#clock-cells = <0>;
+		clock-output-names = "rtc_32khz";
+	};
+};
