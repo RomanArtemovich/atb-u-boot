@@ -34,9 +34,10 @@
 	"bootmenu_0=AUTO=bootflow scan -lb\0" \
 	"bootmenu_1=EMMC=setenv boot_targets mmc0; bootflow scan -lGb\0" \
 	"bootmenu_2=SD CARD=setenv boot_targets mmc1; bootflow scan -lGb\0" \
-	"bootmenu_3=NVME=setenv boot_targets nvme scsi; bootflow scan -lGb\0" \
-	"bootmenu_4=USB=setenv boot_targets usb; bootflow scan -lGb\0" \
-	"bootmenu_5=PXE=setenv boot_targets pxe; bootflow scan -lGb\0"
+	"bootmenu_3=NVME=setenv boot_targets nvme; bootflow scan -lGb\0" \
+	"bootmenu_4=SATA=setenv boot_targets scsi; bootflow scan -lGb\0" \
+	"bootmenu_5=USB=setenv boot_targets usb; bootflow scan -lGb\0" \
+	"bootmenu_6=PXE=setenv boot_targets pxe; bootflow scan -lGb\0"
 
 #define CFG_EXTRA_ENV_SETTINGS			\
 	ENV_MEM_LAYOUT_SETTINGS				\
