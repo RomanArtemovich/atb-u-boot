@@ -1,0 +1,126 @@
+/ {
+	can_osc: can_osc {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <20000000>; //8.5MHz SPI
+	};
+
+	vdd1v8: vdd1v8 {
+		compatible = "regulator-fixed";
+		regulator-name = "vdd1v8";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+	};
+
+	vdd3v3: vdd3v3 {
+		compatible = "regulator-fixed";
+		regulator-name = "vdd3v3";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+	};
+};
+
+//CHECK_IT //spi0 = &sfc;
+&spi0 {	 
+	#address-cells = <1>;
+	#size-cells = <0>;
+	max-freq = <48000000>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi0m1_pins &spi0m1_cs0 &can1_rx_int>;
+	status = "okay";
+	
+	//for atb mcp driver
+	mcp,interrupt-gpios = <&gpio1 RK_PA5 IRQ_TYPE_LEVEL_LOW>;
+	compatible = "atb,mcp2518";
+
+	/*
+	can1@0 {
+		compatible = "microchip,mcp2518fd";
+		reg = <0>;
+		clocks = <&can_osc>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&can1_rx_int>;
+		spi-max-frequency =   <20000000>;
+		interrupts-extended = <&gpio1 RK_PA5 IRQ_TYPE_LEVEL_LOW>;
+		vdd-supply = <&vdd3v3>;
+		xceiver-supply = <&vdd1v8>;
+	};
+	*/
+};
+
+&spi1 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	max-freq = <48000000>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi1m1_pins &spi1m1_cs0 &can2_rx_int>;
+	status = "okay";
+	
+	//CHECK_IT //DEBUG //SATA2_ACT
+	//tst,my-gpios = <&gpio4 RK_PC4 GPIO_ACTIVE_LOW>;
+	//for atb mcp driver
+	mcp,interrupt-gpios = <&gpio1 RK_PA7 IRQ_TYPE_LEVEL_LOW>;
+	compatible = "atb,mcp2518";
+
+	/*
+	can2@0 {
+		compatible = "microchip,mcp2518fd";
+		reg = <0>;
+		clocks = <&can_osc>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&can2_rx_int>;
+		spi-max-frequency =   <20000000>;
+		interrupts-extended = <&gpio1 RK_PA7 IRQ_TYPE_LEVEL_LOW>;
+		vdd-supply = <&vdd3v3>;
+		xceiver-supply = <&vdd1v8>;
+	};
+	*/
+};
+
+&spi3 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	max-freq = <48000000>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi3m1_pins &spi3m1_cs0 &can3_rx_int>;
+	status = "okay";
+
+	//for atb mcp driver
+	mcp,interrupt-gpios = <&gpio1 RK_PB3 IRQ_TYPE_LEVEL_LOW>;
+	compatible = "atb,mcp2518";
+
+	/*
+	can3@0 {
+		compatible = "microchip,mcp2518fd";
+		reg = <0>;
+		clocks = <&can_osc>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&can3_rx_int>;
+		spi-max-frequency =   <20000000>;
+		interrupts-extended = <&gpio1 RK_PB3 IRQ_TYPE_LEVEL_LOW>;
+		vdd-supply = <&vdd3v3>;
+		xceiver-supply = <&vdd1v8>;
+	};
+	*/
+};
+
+&pinctrl {
+	can {
+		can1_rx_int: can1_rx_int {
+			// GPIO12
+			rockchip,pins = <1 RK_PA5 RK_FUNC_GPIO &pcfg_pull_up>;
+		};
+		can2_rx_int: can2_rx_int {
+			// GPIO13
+			rockchip,pins = <1 RK_PA7 RK_FUNC_GPIO &pcfg_pull_up>;
+		};
+		can3_rx_int: can3_rx_int {
+			// GPIO13
+			rockchip,pins = <1 RK_PB3 RK_FUNC_GPIO &pcfg_pull_up>;
+		};
+	};
+};
