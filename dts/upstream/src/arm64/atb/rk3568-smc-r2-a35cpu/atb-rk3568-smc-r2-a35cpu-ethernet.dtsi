@@ -73,6 +73,7 @@
 		compatible = "ethernet-phy-ieee802.3-c22";
 		reg = <0x2>;
 		led_status_value = <0x6940>;
+		max-speed = <100>;
 	};
 };
 

@@ -12,6 +12,7 @@
 #include "atb-rk3568-smc-r2-a35cpu-pcie.dtsi"
 #include "atb-rk3568-smc-r2-a35cpu-wireless.dtsi"
 #include "atb-rk3568-smc-r2-a35cpu-power.dtsi"
+#include "atb-rk3568-smc-r2-a35cpu-canfd.dtsi"
 
 / {
 	model = "atb-rk3568-smc-r2-a35cpu";
