@@ -8,9 +8,7 @@
 #include "atb-rk3568-smc-r2-uspd20k-connectivity.dtsi"
 #include "atb-rk3568-smc-r2-uspd20k-ethernet.dtsi"
 #include "atb-rk3568-smc-r2-uspd20k-usb.dtsi"
-#include "atb-rk3568-smc-r2-uspd20k-video.dtsi"
 #include "atb-rk3568-smc-r2-uspd20k-pcie.dtsi"
-#include "atb-rk3568-smc-r2-uspd20k-wireless.dtsi"
 #include "atb-rk3568-smc-r2-uspd20k-power.dtsi"
 
 / {
@@ -34,6 +32,25 @@
 // console
 &uart2 {
 	status = "okay";
+};
+
+// GNSS
+&uart9 {
+	pinctrl-0 = <&uart9m2_xfer>;
+	pinctrl-names = "default";
+	status = "okay";
+	current-speed = <115200>;
+	
+	// gnss {
+	// 	compatible = "u-blox,neo-8";
+	// 	vcc-supply = <&vcc3v3_sys>;
+	// 	timepulse-gpios = <&gpio4 RK_PB2 GPIO_ACTIVE_HIGH>;
+	// 	//enable-gpios = <&gpio4 RK_PA6 GPIO_ACTIVE_HIGH>;
+	// 	pinctrl-names = "default";
+	// 	pinctrl-0 = <&gnss_en_pin &gnss_pps_pin>;
+	// 	current-speed = <115200;
+	// 	status = "okay";
+	// };
 };
 
 // EMMC
@@ -74,11 +91,15 @@
 };
 
 &i2c0 {
-	// D14
-	pcf8563: rtc@51 {
-		compatible = "nxp,pcf8563";
-		reg = <0x51>;
-		#clock-cells = <0>;
-		clock-output-names = "rtc_32khz";
+	// D7 extern rtc
+	ds3231: rtc@68 {
+		compatible = "maxim,ds3231";
+		reg = <0x68>;
+
+		rtc_clock: rtc_clock {
+			compatible = "fixed-clock";
+			#clock-cells = <0>;
+			clock-frequency = <32768>;
+		};
 	};
 };
