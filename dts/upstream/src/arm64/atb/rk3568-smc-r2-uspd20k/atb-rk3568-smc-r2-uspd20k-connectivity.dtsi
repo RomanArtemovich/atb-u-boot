@@ -48,7 +48,7 @@
 // I2C
 //------------------------------------------------------------------------------
 
-// I2C_PM - internal pmic and rtc
+// I2C_PM - internal pmic
 &i2c0 {
 	pinctrl-0 = <&i2c0_xfer>;
 	pinctrl-names = "default";
@@ -68,6 +68,9 @@
 		reg = <0x20>;
 		#gpio-cells = <2>;
 		vcc-supply = <&vcc3v3_sys>;
+	    gpio-line-names = "SUPERCAP", "AI_PWR_ENABLE", "ETH3_PWR_ENABLE",
+            "SIES_PWR_ENABLE", "LW_PWR_ENABLE", "SIM_SELECT",
+            "CELL_PWR_ENABLE", "ETH4_PWR_ENABLE";
 	};
 
 	// digital input GPIO expander
