@@ -81,6 +81,11 @@
 			#address-cells = <1>;
 			#size-cells = <1>;
 
+			partition@0 {
+				reg = <0x0 CONFIG_ENV_OFFSET>;
+				label = "u-boot";
+			};
+
 			partition@u-boot-env {
 				reg = <CONFIG_ENV_OFFSET CONFIG_ENV_SIZE>;
 				label = "u-boot-env";
