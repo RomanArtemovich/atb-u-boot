@@ -31,7 +31,7 @@
 #define BOOT_TARGETS "mmc0 mmc1 nvme scsi usb pxe"
 
 #define CUSTOM_ENV_VARIABLES			\
-	"bootmenu_0=AUTO=bootflow scan -lb\0" \
+	"bootmenu_0=AUTO=run bootcmd\0" \
 	"bootmenu_1=EMMC=setenv boot_targets mmc0; bootflow scan -lGb\0" \
 	"bootmenu_2=SD CARD=setenv boot_targets mmc1; bootflow scan -lGb\0" \
 	"bootmenu_3=NVME=setenv boot_targets nvme; bootflow scan -lGb\0" \
