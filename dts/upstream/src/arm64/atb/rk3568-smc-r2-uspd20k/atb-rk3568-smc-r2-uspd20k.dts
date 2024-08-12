@@ -1,0 +1,105 @@
+/dts-v1/;
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/leds/common.h>
+#include <dt-bindings/pinctrl/rockchip.h>
+
+
+#include "rk3568.dtsi"
+#include "atb-rk3568-smc-r2-uspd20k-connectivity.dtsi"
+#include "atb-rk3568-smc-r2-uspd20k-ethernet.dtsi"
+#include "atb-rk3568-smc-r2-uspd20k-usb.dtsi"
+#include "atb-rk3568-smc-r2-uspd20k-pcie.dtsi"
+#include "atb-rk3568-smc-r2-uspd20k-power.dtsi"
+
+/ {
+	model = "atb-rk3568-smc-r2-uspd20k";
+	compatible = "rockchip,rk3568";
+
+	aliases {
+		ethernet0 = &gmac0;
+		ethernet1 = &gmac1;
+		mmc0 = &sdhci;
+		mmc1 = &sdmmc0;
+		mmc2 = &sdmmc1;
+		mmc3 = &sdmmc2;
+	};
+
+	chosen: chosen {
+		stdout-path = "serial2:115200n8";
+	};
+};
+
+// console
+&uart2 {
+	status = "okay";
+};
+
+// GNSS
+&uart9 {
+	pinctrl-0 = <&uart9m2_xfer>;
+	pinctrl-names = "default";
+	status = "okay";
+	current-speed = <115200>;
+	
+	// gnss {
+	// 	compatible = "u-blox,neo-8";
+	// 	vcc-supply = <&vcc3v3_sys>;
+	// 	timepulse-gpios = <&gpio4 RK_PB2 GPIO_ACTIVE_HIGH>;
+	// 	//enable-gpios = <&gpio4 RK_PA6 GPIO_ACTIVE_HIGH>;
+	// 	pinctrl-names = "default";
+	// 	pinctrl-0 = <&gnss_en_pin &gnss_pps_pin>;
+	// 	current-speed = <115200;
+	// 	status = "okay";
+	// };
+};
+
+// EMMC
+&sdhci {
+	bus-width = <8>;
+	max-frequency = <200000000>;
+	non-removable;
+	pinctrl-names = "default";
+	pinctrl-0 = <&emmc_bus8 &emmc_clk &emmc_cmd &emmc_datastrobe>;
+	vmmc-supply = <&vcc3v3>;
+	vqmmc-supply = <&vcc_1v8>;
+	status = "okay";
+};
+
+// SD Card
+&sdmmc0 {
+	bus-width = <4>;
+	cap-sd-highspeed;
+	cd-gpios = <&gpio0 RK_PA4 GPIO_ACTIVE_LOW>;
+	disable-wp;
+	pinctrl-names = "default";
+	pinctrl-0 = <&sdmmc0_bus4 &sdmmc0_clk &sdmmc0_cmd &sdmmc0_det>;
+	sd-uhs-sdr50;
+	vmmc-supply = <&vcc3v3>;
+	vqmmc-supply = <&vccio_sd>;
+	status = "okay";
+};
+
+&saradc {
+	vref-supply = <&vcca_1v8>;
+	status = "okay";
+};
+
+&tsadc {
+	rockchip,hw-tshut-mode = <1>;
+	rockchip,hw-tshut-polarity = <0>;
+	status = "okay";
+};
+
+&i2c0 {
+	// D7 extern rtc
+	ds3231: rtc@68 {
+		compatible = "maxim,ds3231";
+		reg = <0x68>;
+
+		rtc_clock: rtc_clock {
+			compatible = "fixed-clock";
+			#clock-cells = <0>;
+			clock-frequency = <32768>;
+		};
+	};
+};

@@ -32,6 +32,12 @@ config TARGET_QUARTZ64_RK3566
 	help
 	  Pine64 Quartz64 single board computer with a RK3566 SoC.
 
+config TARGET_ATB_RK3568
+	bool "ATB RK3568 board"
+	select BOARD_LATE_INIT
+	help
+	  ATB boards with RK3568 SoC.
+
 endchoice
 
 config ROCKCHIP_BOOT_MODE_REG
@@ -49,6 +55,7 @@ config ROCKCHIP_COMMON_STACK_ADDR
 config TEXT_BASE
 	default 0x00a00000
 
+source "board/atb/atb_rk3568/Kconfig"
 source "board/rockchip/evb_rk3568/Kconfig"
 source "board/anbernic/rgxx3_rk3566/Kconfig"
 source "board/hardkernel/odroid_m1/Kconfig"

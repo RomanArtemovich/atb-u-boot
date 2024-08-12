@@ -1,0 +1,99 @@
+.ONESHELL: # Applies to every targets in the file!
+
+################################################################################
+
+# timestamp of current commit (for fixed CRC of binaries)
+# compiler
+define EXPORT_VARIABLES
+	export SOURCE_DATE_EPOCH=$(shell git show -s --format=%ct)
+	export CROSS_COMPILE=aarch64-linux-gnu-
+	$(eval TMP := build_tmp)
+	export BL31=$(TMP)/bl31.elf
+	export ROCKCHIP_TPL=$(TMP)/tpl.bin
+endef
+
+define BUILD_COMMAND
+	$(MAKE) clean mrproper distclean
+	ln -s configs/$@_defconfig defconfig
+	make $@_defconfig
+	$(MAKE) -j $(shell nproc)
+endef
+
+################################################################################
+# default make goal
+all:
+	@echo "usage:"
+	@echo ""
+	@echo "make -f atb/Makefile atb_rk3568_mpc_r2"
+	@echo "make -f atb/Makefile atb_rk3568_smc_r2"
+	@echo "make -f atb/Makefile atb_rk3568_smc_r2_uspd20k"
+	@echo "make -f atb/Makefile atb_rk3568_smc_r2_a35cpu"
+
+
+.PHONY: atb_rk3568_mpc_r2 \
+		atb_rk3568_smc_r2 \
+		atb_rk3568_smc_r2_uspd20k \
+		atb_rk3568_smc_r2_a35cpu
+
+################################################################################
+atb_rk3568_mpc_r2:
+	$(EXPORT_VARIABLES)
+
+	$(eval RK_BIN := atb/rkbin/rk356x-linux5.10_release_v1.4.0a)
+	rm -rf $(TMP); mkdir $(TMP)
+	cp $(RK_BIN)/rk3568_bl31_v1.44.elf $(TMP)/bl31.elf
+	cp $(RK_BIN)/rk3568_ddr_1560MHz_v1.19.bin $(TMP)/tpl.bin
+
+	./$(RK_BIN)/ddrbin_tool rk3568 -g $(TMP)/tpl.conf $(TMP)/tpl.bin
+	sed -i 's/uart baudrate=1500000/uart baudrate=115200/g' $(TMP)/tpl.conf
+	./$(RK_BIN)/ddrbin_tool rk3568 $(TMP)/tpl.conf $(TMP)/tpl.bin
+
+	$(BUILD_COMMAND)
+
+
+################################################################################
+atb_rk3568_smc_r2:
+	$(EXPORT_VARIABLES)
+
+	$(eval RK_BIN := atb/rkbin/rk356x-linux5.10_release_v1.4.0a)
+	rm -rf $(TMP); mkdir $(TMP)
+	cp $(RK_BIN)/rk3568_bl31_v1.44.elf $(TMP)/bl31.elf
+	cp $(RK_BIN)/rk3568_ddr_1560MHz_v1.19.bin $(TMP)/tpl.bin
+
+	./$(RK_BIN)/ddrbin_tool rk3568 -g $(TMP)/tpl.conf $(TMP)/tpl.bin
+	sed -i 's/uart baudrate=1500000/uart baudrate=115200/g' $(TMP)/tpl.conf
+	./$(RK_BIN)/ddrbin_tool rk3568 $(TMP)/tpl.conf $(TMP)/tpl.bin
+
+	$(BUILD_COMMAND)
+
+################################################################################
+atb_rk3568_smc_r2_uspd20k:
+	$(EXPORT_VARIABLES)
+
+	$(eval RK_BIN := atb/rkbin/rk356x-linux5.10_release_v1.4.0a)
+	rm -rf $(TMP); mkdir $(TMP)
+	cp $(RK_BIN)/rk3568_bl31_v1.44.elf $(TMP)/bl31.elf
+	cp $(RK_BIN)/rk3568_ddr_1560MHz_v1.19.bin $(TMP)/tpl.bin
+
+	./$(RK_BIN)/ddrbin_tool rk3568 -g $(TMP)/tpl.conf $(TMP)/tpl.bin
+	sed -i 's/uart baudrate=1500000/uart baudrate=115200/g' $(TMP)/tpl.conf
+	./$(RK_BIN)/ddrbin_tool rk3568 $(TMP)/tpl.conf $(TMP)/tpl.bin
+
+	$(BUILD_COMMAND)
+
+################################################################################
+atb_rk3568_smc_r2_a35cpu:
+	$(EXPORT_VARIABLES)
+
+	$(eval RK_BIN := atb/rkbin/rk356x-linux5.10_release_v1.4.0a)
+	rm -rf $(TMP); mkdir $(TMP)
+	cp $(RK_BIN)/rk3568_bl31_v1.44.elf $(TMP)/bl31.elf
+	cp $(RK_BIN)/rk3568_ddr_1560MHz_v1.19.bin $(TMP)/tpl.bin
+
+	./$(RK_BIN)/ddrbin_tool rk3568 -g $(TMP)/tpl.conf $(TMP)/tpl.bin
+	sed -i 's/uart baudrate=1500000/uart baudrate=115200/g' $(TMP)/tpl.conf
+	./$(RK_BIN)/ddrbin_tool rk3568 $(TMP)/tpl.conf $(TMP)/tpl.bin
+
+	$(BUILD_COMMAND)
+
+################################################################################

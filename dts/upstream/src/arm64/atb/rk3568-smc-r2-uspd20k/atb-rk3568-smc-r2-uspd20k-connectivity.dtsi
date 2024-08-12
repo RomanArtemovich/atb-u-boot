@@ -1,0 +1,152 @@
+// External SMARC interfaces
+
+//------------------------------------------------------------------------------
+// SERIAL RS485
+//------------------------------------------------------------------------------
+
+// X7
+&uart0 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart0_xfer &uart0_rtsn>;
+	rts-gpios = <&gpio0 RK_PC4 GPIO_ACTIVE_HIGH>;
+};
+
+// X10
+&uart1 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart1m1_xfer &uart1m1_rtsn>;
+	rts-gpios = <&gpio4 RK_PB6 GPIO_ACTIVE_HIGH>;
+};
+
+// X6
+&uart3 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart3m0_xfer &uart3m0_rtsn>;
+	rts-gpios = <&gpio1 RK_PA2 GPIO_ACTIVE_HIGH>;
+};
+
+// X9
+&uart4 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart4m0_xfer &uart4m0_rtsn>;
+	rts-gpios = <&gpio1 RK_PA5 GPIO_ACTIVE_HIGH>;
+};
+
+// X4
+&uart5 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart5m1_xfer>;
+	status = "okay";
+};
+
+
+//------------------------------------------------------------------------------
+// I2C
+//------------------------------------------------------------------------------
+
+// I2C_PM - internal pmic
+&i2c0 {
+	pinctrl-0 = <&i2c0_xfer>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&i2c1 {
+	pinctrl-0 = <&i2c1_xfer>;
+	pinctrl-names = "default";
+	clock-frequency = <100000>;
+	status = "okay";
+
+	// GPIO expander
+	tca9534pwr@20 {
+		compatible = "nxp,pca9534";
+		gpio-controller;
+		reg = <0x20>;
+		#gpio-cells = <2>;
+		vcc-supply = <&vcc3v3_sys>;
+	    gpio-line-names = "SUPERCAP", "AI_PWR_ENABLE", "ETH3_PWR_ENABLE",
+            "SIES_PWR_ENABLE", "LW_PWR_ENABLE", "SIM_SELECT",
+            "CELL_PWR_ENABLE", "ETH4_PWR_ENABLE";
+	};
+
+	// digital input GPIO expander
+	tca9534pwr@21 {
+		compatible = "nxp,pca9534";
+		gpio-controller;
+		reg = <0x21>;
+		#gpio-cells = <2>;
+		vcc-supply = <&vcc3v3_sys>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&pca9534_interrupt>;
+		interrupt-parent = <&gpio0>;
+		interrupts = <RK_PB0 IRQ_TYPE_EDGE_FALLING>;
+		gpio-line-names = "DIO1", "DIO2", "DIO3", "DIO4", "DIO5", "DIO6", "DIO7", "DIO8";
+	};
+
+	// D1 USPD20K LED
+	tca9534pwr@22 {
+		compatible = "nxp,pca9534";
+		gpio-controller;
+		reg = <0x22>;
+		#gpio-cells = <2>;
+		vcc-supply = <&vcc3v3_sys>;
+	};
+
+	// D2 USPD20K LED
+	tca9534pwr@23 {
+		compatible = "nxp,pca9534";
+		gpio-controller;
+		reg = <0x23>;
+		#gpio-cells = <2>;
+		vcc-supply = <&vcc3v3_sys>;
+	};
+
+	// D3 USPD20K LED
+	tca9534pwr@24 {
+		compatible = "nxp,pca9534";
+		gpio-controller;
+		reg = <0x24>;
+		#gpio-cells = <2>;
+		vcc-supply = <&vcc3v3_sys>;
+	};
+
+	// D4 USPD20K LED
+	tca9534pwr@27 {
+		compatible = "nxp,pca9534";
+		gpio-controller;
+		reg = <0x27>;
+		#gpio-cells = <2>;
+		vcc-supply = <&vcc3v3_sys>;
+	};
+
+	// D6 i2c eeprom
+	eeprom@50 {
+		compatible = "atmel,24c16";
+		reg = <0x50>;
+		pagesize = <16>;
+		size = <2048>; /* 16 Kbit = 2048 bytes */
+		bank-width = <1>;
+	};
+};
+
+&pinctrl {
+	pca9534 {
+		pca9534_interrupt: pca9534_interrupt {
+/*
+			SOM.DI_EXP_INT# <-> P1 <-> SMB_ALERT_
+*/
+			rockchip,pins = <0 RK_PB0 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+};
+
+// I2C_GP
+&i2c4 {
+	pinctrl-0 = <&i2c4m1_xfer>;
+	pinctrl-names = "default";
+	status = "okay";
+};
