@@ -1,0 +1,6 @@
+/dts-v1/;
+
+/ {
+	model = "atb-rk3588-smc-r0";
+	compatible = "rockchip,rk3588";
+};
