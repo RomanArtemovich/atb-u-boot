@@ -1,43 +1,88 @@
-#include "dt-bindings/usb/pd.h"
+/{
+	usb20_power: usb20-power {
+		compatible = "regulator-fixed";
+		gpio = <&gpio3 RK_PD0 GPIO_ACTIVE_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&usb20_power_pin>;
+		regulator-name = "usb20_power";
+		vin-supply = <&vcc_3v3>;
+		power-active-low;
+		regulator-always-on;
+		regulator-boot-on;
+	};
 
-//=======================================================================
-//  USB 2.0
-//=======================================================================
-//USB1
-//D19 //USB HUB //CH335F //USB20_HOST0
-&usb_host0_ehci {
-status="okay";
-};
-&usb_host0_ohci {
-status="okay";
+	usb30_power: usb30-power {
+		compatible = "regulator-fixed";
+		gpio = <&gpio3 RK_PD3 GPIO_ACTIVE_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&usb30_power_pin>;
+		regulator-name = "usb30_power";
+		vin-supply = <&vcc_3v3>;
+		power-active-low;
+		regulator-always-on;
+		regulator-boot-on;
+	};
 };
 
+&pinctrl {
+	usb {
+		usb20_power_pin: usb20-power-pin {
+			rockchip,pins = <3 RK_PD0 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+
+		usb30_power_pin: usb30-power-pin {
+			rockchip,pins = <3 RK_PD3 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+};
+
+//==============================================================================
+// USB 2.0
+//==============================================================================
 &u2phy2 {
-  status="okay";
-};
-&u2phy2_host {
-  status="okay";
-};
-
-//USB2
-//D21 //USB HUB //CH335F //USB20_HOST1
-&usb_host1_ehci {
-status="okay";
-};
-&usb_host1_ohci {
-status="okay";
+	status = "okay";
 };
 
 &u2phy3 {
-  status="okay";
-};
-&u2phy3_host {
-status="okay";
+	status = "okay";
 };
 
-//=======================================================================
-//  USB 3.0
-//=======================================================================
+&u2phy2_host {
+	status = "okay";
+};
+
+&u2phy3_host {
+	status = "okay";
+};
+
+&usb_host0_ehci {
+	status = "okay";
+};
+
+&usb_host0_ohci {
+	status = "okay";
+};
+
+&usb_host1_ehci {
+	status = "okay";
+};
+
+&usb_host1_ohci {
+	status = "okay";
+};
+
 &usb_host2_xhci {
-  status = "okay";
+	status = "okay";
+};
+
+//==============================================================================
+// USB 3.0
+//==============================================================================
+
+&combphy2_psu {
+	status = "okay";
+};
+
+&usb_host2_xhci {
+	status = "okay";
 };
