@@ -1,0 +1,172 @@
+// External SMARC interfaces
+
+//-----------------------------------------------------------------------
+// SERIAL
+//-----------------------------------------------------------------------
+
+// Serial 0
+&uart9 {
+	pinctrl-0 = <&uart9m1_xfer &uart9m1_ctsn &uart9m1_rtsn>;
+	pinctrl-names = "default";
+	status = "okay";
+	
+  //CHECK_IT //CONFLICT! Must be moved
+	/*
+    gnss {
+        compatible = "u-blox,neo-8";
+        vcc-supply = <&vcc3v3_sys>;
+        timepulse-gpios = <&gpio4 RK_PB2 GPIO_ACTIVE_HIGH>;
+        //enable-gpios = <&gpio4 RK_PA6 GPIO_ACTIVE_HIGH>;
+        pinctrl-names = "default";
+		pinctrl-0 = <&gnss_en_pin &gnss_pps_pin>;
+        current-speed = <9600>;
+        status = "okay";
+    };
+    */
+};
+
+// Serial 1 - CONSOLE
+&uart2 {
+	pinctrl-0 = <&uart2m0_xfer>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+// Serial 2
+&uart6 {
+pinctrl-0 = <&uart6m1_xfer &uart6m1_ctsn &uart6m1_rtsn>;
+pinctrl-names = "default";
+status = "okay";
+};
+
+// Serial 3
+/*
+&uart6 {
+	pinctrl-0 = <&uart6m0_xfer>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+*/
+
+//-----------------------------------------------------------------------
+// I2C
+//-----------------------------------------------------------------------
+
+&i2c0 {
+  pinctrl-names = "default";
+  pinctrl-0 = <&i2c0m2_xfer>;
+  status = "okay";
+};
+
+&i2c1 {
+  pinctrl-0 = <&i2c1m2_xfer>;
+  pinctrl-names = "default";
+  status = "okay";
+};
+
+// I2C_GP
+&i2c3 {
+  pinctrl-0 = <&i2c3m3_xfer>;
+  pinctrl-names = "default";
+  status = "okay";
+};
+
+// I2C4 - RTC
+&i2c4 {
+	clock-frequency = <400000>;
+	pinctrl-0 = <&i2c4m2_xfer>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+// I2C_PM
+&i2c5 {
+  pinctrl-0 = <&i2c5m4_xfer>;
+  pinctrl-names = "default";
+  status = "okay";
+};
+
+//Camera I2C    //I2C CAM0_CK CAM0_DAT
+&i2c7 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c7m0_xfer>;
+};
+
+//LCD I2C    //I2C_LCD_CK   //DDC Clock Line Used for Flat Panel Detection and Control
+&i2c8 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c8m1_xfer>;
+
+};
+
+//-----------------------------------------------------------------------
+// Audio I2S
+//-----------------------------------------------------------------------
+//I2S0
+//Typical digital audio I/O
+//mclkin_i2s0?
+&i2s0_8ch {
+    pinctrl-0 = <&i2s0_sclk &i2s0_sdi0 &i2s0_sdo0 &i2s0_lrck>;
+	status = "okay";
+};
+
+//HDMI1 SOUND
+&i2s6_8ch {
+	status = "okay";
+};
+
+//HDMIIN SOUND
+&i2s7_8ch {
+	status = "okay";
+};
+
+//-----------------------------------------------------------------------
+// SPI
+//-----------------------------------------------------------------------
+
+&spi0 {
+    assigned-clocks = <&cru PCLK_SPI0>;
+    assigned-clock-rates = <200000000>;
+		pinctrl-0 = <&spi0m2_cs0 &spi0m2_cs1 &spi0m2_pins>;
+    pinctrl-names = "default";
+    cs-gpios= <&gpio1 RK_PB5 GPIO_ACTIVE_LOW>,<&gpio1 RK_PB4 GPIO_ACTIVE_LOW>;
+    num-cs = <2>;
+    status = "okay";
+};
+
+&spi2 {
+  status = "okay";
+	assigned-clocks = <&cru CLK_SPI2>;
+	assigned-clock-rates = <200000000>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi2m2_cs0 &spi2m2_pins>;
+	num-cs = <1>;
+};
+
+
+//======================================================================
+//      CAN
+//======================================================================
+/*
+&can0 {
+	status = "okay";
+	compatible = "rockchip,canfd-1.0";
+    //compatible = "rockchip,can-2.0";
+	pinctrl-names = "default";
+	pinctrl-0 = <&can0m0_pins>;
+	assigned-clocks = <&cru CLK_CAN0>;
+	assigned-clock-rates = <200000000>;
+};
+
+&can1 {
+	status = "okay";
+	compatible = "rockchip,canfd-1.0";
+    //compatible = "rockchip,can-2.0";
+	pinctrl-names = "default";
+	pinctrl-0 = <&can1m1_pins>;
+	assigned-clocks = <&cru CLK_CAN1>;
+	assigned-clock-rates = <200000000>;
+};
+*/

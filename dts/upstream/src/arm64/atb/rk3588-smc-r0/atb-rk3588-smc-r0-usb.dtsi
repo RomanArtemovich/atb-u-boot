@@ -1,0 +1,43 @@
+#include "dt-bindings/usb/pd.h"
+
+//=======================================================================
+//  USB 2.0
+//=======================================================================
+//USB1
+//D19 //USB HUB //CH335F //USB20_HOST0
+&usb_host0_ehci {
+status="okay";
+};
+&usb_host0_ohci {
+status="okay";
+};
+
+&u2phy2 {
+  status="okay";
+};
+&u2phy2_host {
+  status="okay";
+};
+
+//USB2
+//D21 //USB HUB //CH335F //USB20_HOST1
+&usb_host1_ehci {
+status="okay";
+};
+&usb_host1_ohci {
+status="okay";
+};
+
+&u2phy3 {
+  status="okay";
+};
+&u2phy3_host {
+status="okay";
+};
+
+//=======================================================================
+//  USB 3.0
+//=======================================================================
+&usb_host2_xhci {
+  status = "okay";
+};
