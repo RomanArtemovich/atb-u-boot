@@ -1,29 +1,37 @@
-&gmac0 {
-	phy-mode = "rgmii";
-	clock_in_out = "input";
+//==============================================================================
+// D13, RTL8125BI-CG (PCI -> ETHERNET)
 
-	pinctrl-names = "default";
-	pinctrl-0 = <	&gmac0_miim
-					&gmac0_tx_bus2
-					&gmac0_rx_bus2
-					&gmac0_rgmii_clk
-					&gmac0_rgmii_bus
-					&gmac0_clkinout
-					&rgmii_phy0_reset_pin>;
+// Combo PIPE PHY1 - 0xFEE10000
+// 	combphy1_ps:
+// 		pcie2x1l0 (PCIE20_1)
+// 		sata1 (SATA30_1)
 
-	// PHY hardware reset, active low
-	snps,reset-gpio = <&gpio3 RK_PB2 GPIO_ACTIVE_LOW>;
-	snps,reset-active-low;
-
-	snps,reset-delays-us = <0 20000 100000>;
-
-	tx_delay = <0x3c>;
-	rx_delay = <0x2f>;
-
-	phy-handle = <&rgmii_phy0>;
+&combphy1_ps {
 	status = "okay";
 };
 
+&pcie2x1l0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pcie20_lan_reset>;
+	reset-gpios = <&gpio3 RK_PD1 GPIO_ACTIVE_LOW>;
+	vpcie3v3-supply = <&vcc_3v3>;
+	status = "okay";
+};
+
+&sata1 {
+	status = "disabled";
+};
+
+&pinctrl {
+	pcie {
+		// LAN0_PE_RST-
+		pcie20_lan_reset: pcie20-lan-reset {
+			rockchip,pins = <3 RK_PD1 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+};
+
+//==============================================================================
 // D15, RTL8211FI
 &gmac1 {
 	phy-mode = "rgmii";
@@ -52,15 +60,6 @@
 	status = "okay";
 };
 
-
-&mdio0 {
-	rgmii_phy0: phy@1 {
-		compatible = "ethernet-phy-ieee802.3-c22";
-		reg = <0x1>;
-	};
-};
-
-
 &mdio1 {
 	rgmii_phy1: phy@1 {
 		compatible = "ethernet-phy-ieee802.3-c22";
@@ -70,9 +69,6 @@
 
 &pinctrl {
 	ethernet {
-		rgmii_phy0_reset_pin: rgmii-phy0-reset-pin {
-			rockchip,pins = <3 RK_PB2 RK_FUNC_GPIO &pcfg_pull_none>;
-		};
 		rgmii_phy1_reset_pin: rgmii-phy1-reset-pin {
 			rockchip,pins = <3 RK_PB7 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
