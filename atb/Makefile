@@ -109,7 +109,7 @@ atb_rk3588_smc_r0:
 
 	./$(RK_BIN)/ddrbin_tool rk3588 -g $(TMP)/tpl.conf $(TMP)/tpl.bin
 	sed -i 's/uart baudrate=1500000/uart baudrate=115200/g' $(TMP)/tpl.conf
-	sed -i 's/lp4x_freq=2112/lp4x_freq=1560/g' $(TMP)/tpl.conf
+	sed -i 's/lp4_freq=2112/lp4_freq=1560/g' $(TMP)/tpl.conf
 	./$(RK_BIN)/ddrbin_tool rk3588 $(TMP)/tpl.conf $(TMP)/tpl.bin
 
 	$(BUILD_COMMAND)
