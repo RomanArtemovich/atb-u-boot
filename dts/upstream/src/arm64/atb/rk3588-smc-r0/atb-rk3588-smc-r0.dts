@@ -1,6 +1,373 @@
 /dts-v1/;
 
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/leds/common.h>
+#include <dt-bindings/input/input.h>
+#include <dt-bindings/pinctrl/rockchip.h>
+#include "rk3588.dtsi"
+#include "atb-rk3588-smc-r0-power.dtsi"
+#include "atb-rk3588-smc-r0-connectivity.dtsi"
+#include "atb-rk3588-smc-r0-ethernet.dtsi"
+#include "atb-rk3588-smc-r0-pcie.dtsi"
+#include "atb-rk3588-smc-r0-usb.dtsi"
+
 / {
 	model = "atb-rk3588-smc-r0";
 	compatible = "rockchip,rk3588";
+
+	aliases {
+    ethernet0 = &gmac0;
+		ethernet1 = &gmac1;
+    mmc0 = &sdhci;
+		mmc1 = &sdmmc;
+		serial2 = &uart2;
+	};
+
+	chosen {
+		stdout-path = "serial2:115200n8";
+	};
+	
+	fan0: pwm-fan {
+		compatible = "pwm-fan";
+		#cooling-cells = <2>;
+		cooling-levels = <72 94 117 139 162 184 207 229 255>;
+		pwms = <&pwm7 0 10000 0>;
+	};
+};
+
+// watchdog
+&wdt {
+  status = "okay";
+};
+
+//=======================================================================
+//  CPU
+//=======================================================================
+//D7    //CPU
+&cpu_b0 {
+	cpu-supply = <&vdd_cpu_big0_s0>;
+};
+
+&cpu_b1 {
+	cpu-supply = <&vdd_cpu_big0_s0>;
+};
+
+&cpu_b2 {
+	cpu-supply = <&vdd_cpu_big1_s0>;
+};
+
+&cpu_b3 {
+  cpu-supply = <&vdd_cpu_big1_s0>;
+};
+
+&cpu_l0 {
+	cpu-supply = <&vdd_cpu_lit_s0>;
+};
+
+&cpu_l1 {
+	cpu-supply = <&vdd_cpu_lit_s0>;
+};
+
+&cpu_l2 {
+	cpu-supply = <&vdd_cpu_lit_s0>;
+};
+
+&cpu_l3 {
+	cpu-supply = <&vdd_cpu_lit_s0>;
+};
+
+&i2c4 {
+  #address-cells = <1>;
+  #size-cells = <0>;
+	
+	//D12   //RTC
+  pcf8563: rtc@51 {
+		compatible = "nxp,pcf85063a";
+		reg = <0x51>;
+	};
+
+  pca9534: gpio@20 {
+  compatible = "nxp,pca9534";
+  reg = <0x20>;
+  gpio-controller;
+  #gpio-cells = <2>;
+
+		//DSI0_TE //IN //X3
+		DSI0-TE{
+			gpio-hog;
+			gpios = <0 GPIO_ACTIVE_HIGH>;
+			input;
+			line-name = "DSI0_TE";
+		};
+		//DSI1_TE //IN //X3
+		DSI1-TE{
+			gpio-hog;
+			gpios = <1 GPIO_ACTIVE_HIGH>;
+			input;
+			line-name = "DSI1_TE";
+		};
+		//LCD_VDD_EN  //Out 0
+		LCD-VDD-EN{
+			gpio-hog;
+			gpios = <2 GPIO_ACTIVE_HIGH>;
+			output-low;
+			line-name = "LCD_VDD_EN";
+		};
+		//LCD_BKLT_EN //Out 0
+		LCD-BKLT-EN{
+			gpio-hog;
+			gpios = <3 GPIO_ACTIVE_HIGH>;
+			output-low;
+			line-name = "LCD_BKLT_EN";
+		};
+		//DP0_AUX_SEL //IN 
+		DP0-AUX-SEL{
+			gpio-hog;
+			gpios = <5 GPIO_ACTIVE_HIGH>;
+			input;
+			line-name = "DP0_AUX_SEL";
+		};
+		//DP1_AUX_SEL //IN //X3
+		DP1-AUX-SEL{
+			gpio-hog;
+			gpios = <6 GPIO_ACTIVE_HIGH>;
+			input;
+			line-name = "DP1_AUX_SEL";
+		};
+		//GNSS_RST_   //Out 1
+		GNSS-RST_{
+			gpio-hog;
+			gpios = <7 GPIO_ACTIVE_HIGH>;
+			output-high;
+			line-name = "GNSS_RST_";
+		};
+	};
+};
+
+//SD Card
+&sdmmc {
+  max-frequency = <200000000>;
+  no-sdio;
+  no-mmc;
+  bus-width = <4>;
+  cap-mmc-highspeed;
+  cap-sd-highspeed;
+  cd-gpios = <&gpio0 RK_PA4 GPIO_ACTIVE_LOW>;
+  disable-wp;
+  // sd-uhs-sdr104;
+  sd-uhs-sdr12;
+  sd-uhs-sdr25;
+  vmmc-supply = <&vcc_3v3>;
+  vqmmc-supply = <&vccio_sd_s0>;
+  pinctrl-names = "default";
+  pinctrl-0 = <&sdmmc_bus4 &sdmmc_clk &sdmmc_cmd &sdmmc_det>;
+  status = "okay";
+};
+
+// EMMC
+&sdhci {
+	bus-width = <8>;
+	no-sdio;
+	no-sd;
+	non-removable;
+	max-frequency = <200000000>;
+	mmc-hs400-1_8v;
+	mmc-hs400-enhanced-strobe;
+	status = "okay";
+};
+
+&saradc {
+	vref-supply = <&vcca_1v8_s0>;
+	status = "okay";
+};
+
+/*
+&sfc {
+	status = "okay";
+	max-freq = <50000000>;
+	#address-cells = <1>;
+	#size-cells = <0>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&fspim0_pins>;
+
+	spi_flash: spi-flash@0 {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		compatible = "jedec,spi-nor";
+		reg = <0x0>;
+		spi-max-frequency = <50000000>;
+		spi-tx-bus-width = <1>;
+		spi-rx-bus-width = <4>;
+		status = "okay";
+	};
+};
+*/
+
+//=======================================================================
+//  THERMAL
+//=======================================================================
+// thermal_zones
+&tsadc {
+  status = "okay";
+};
+
+//======================================================================
+//  PWM
+//======================================================================
+
+//LCD_PWM
+&pwm2 {
+	pinctrl-0 = <&pwm2m2_pins>;
+	pinctrl-names = "default";
+  status = "okay";
+};
+
+//Fan Speed Control
+//GPIO5/PWM_OUT
+&pwm7 {
+	pinctrl-0 = <&pwm7m3_pins>;
+	pinctrl-names = "default";
+  status = "okay";
+};
+
+
+//======================================================================
+//  PINCTL
+//======================================================================
+&pinctrl {
+	pcie {
+        //LAN0_PE_RST
+        lan0_pe_rst_pin: lan0-pe-rst-pin {
+			rockchip,pins = <3 RK_PD1 RK_FUNC_GPIO &pcfg_pull_none>;
+        };
+    };
+	
+	dp {
+		dp0_hpd: dp0-hpd {
+			 rockchip,pins = <1 RK_PA5 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+	
+    gnss_prtrg_pin: gnss-prtrg-pin {
+        rockchip,pins = <1 RK_PB0 RK_FUNC_GPIO &pcfg_pull_none>;
+	};
+	
+	gnss_pps_pin: gnss-pps-pin  {
+        rockchip,pins = <1 RK_PA4 RK_FUNC_GPIO &pcfg_pull_none>;
+	};
+};
+
+&gpio0 {
+	gpio-line-names =
+		/* GPIO0_A0-A3 */
+		"", "", "", "",
+		/* GPIO0_A4-A7 */
+		"", "", "", "",
+
+		/* GPIO0_B0-B3 */
+		"", "", "", "",
+		/* GPIO0_B4-B7 */
+		"", "", "", "",
+
+		/* GPIO0_C0-C3 */
+		"", "", "", "",
+		/* GPIO0_C4-C7 */
+		"", "", "", "",
+
+		/* GPIO0_D0-D3 */
+		"", "", "", "",
+		/* GPIO0_D4-D7 */
+		"", "", "", "";
+};
+
+&gpio1 {
+	gpio-line-names =
+		/* GPIO1_A0-A3 */
+		"", "", "", "",
+		/* GPIO1_A4-A7 */
+		"", "", "", "",
+
+		/* GPIO1_B0-B3 */
+		"", "", "", "",
+		/* GPIO1_B4-B7 */
+		"", "", "", "",
+
+		/* GPIO1_C0-C3 */
+		"", "", "", "",
+		/* GPIO1_C4-C7 */
+		"", "", "", "",
+
+		/* GPIO1_D0-D3 */
+		"", "", "", "",
+		/* GPIO1_D4-D7 */
+		"", "", "", "";
+};
+
+&gpio2 {
+	gpio-line-names =
+		/* GPIO2_A0-A3 */
+		"", "", "", "",
+		/* GPIO2_A4-A7 */
+		"", "", "", "",
+
+		/* GPIO2_B0-B3 */
+		"", "", "", "",
+		/* GPIO2_B4-B7 */
+		"", "", "", "",
+
+		/* GPIO2_C0-C3 */
+		"", "", "", "",
+		/* GPIO2_C4-C7 */
+		"", "", "", "",
+
+		/* GPIO2_D0-D3 */
+		"", "", "", "",
+		/* GPIO2_D4-D7 */
+		"", "", "", "";
+};
+
+&gpio3 {
+	gpio-line-names =
+		/* GPIO3_A0-A3 */
+		"", "", "", "",
+		/* GPIO3_A4-A7 */
+		"", "", "", "",
+
+		/* GPIO3_B0-B3 */
+		"", "", "CPU_USB20_OC_", "",
+		/* GPIO3_B4-B7 */
+		"", "", "", "",
+
+		/* GPIO3_C0-C3 */
+		"CPU_USB30_OC_", "", "", "",
+		/* GPIO3_C4-C7 */
+		"", "", "", "",
+
+		/* GPIO3_D0-D3 */
+		"USB20_PWR_DIS", "", "", "USB30_PWR_DIS",
+		/* GPIO3_D4-D7 */
+		"", "", "", "";
+};
+
+&gpio4 {
+	gpio-line-names =
+		/* GPIO4_A0-A3 */
+		"", "", "", "",
+		/* GPIO4_A4-A7 */
+		"", "", "", "",
+
+		/* GPIO4_B0-B3 */
+		"", "", "", "",
+		/* GPIO4_B4-B7 */
+		"", "", "", "",
+
+		/* GPIO4_C0-C3 */
+		"", "", "", "",
+		/* GPIO4_C4-C7 */
+		"", "", "", "",
+
+		/* GPIO4_D0-D3 */
+		"", "", "", "",
+		/* GPIO4_D4-D7 */
+		"", "", "", "";
 };
