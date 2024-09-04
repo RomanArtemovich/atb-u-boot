@@ -13,7 +13,7 @@
 &pcie2x1l0 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&pcie20_lan_reset>;
-	reset-gpios = <&gpio3 RK_PD1 GPIO_ACTIVE_LOW>;
+	reset-gpios = <&gpio3 RK_PD1 GPIO_ACTIVE_HIGH>;
 	vpcie3v3-supply = <&vcc_3v3>;
 	status = "okay";
 };
