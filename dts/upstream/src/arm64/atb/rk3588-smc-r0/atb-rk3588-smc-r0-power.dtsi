@@ -33,13 +33,16 @@
 };
 
 &i2c0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c0m2_xfer>;
+	status = "okay";
+
 	// D2
 	vdd_cpu_big0_s0: regulator@42 {
 		compatible = "rockchip,rk8602";
 		reg = <0x42>;
 		fcs,suspend-voltage-selector = <1>;
 		regulator-name = "vdd_cpu_big0_s0";
-		regulator-compatible = "rk860x-reg";
 		regulator-always-on;
 		regulator-boot-on;
 		regulator-min-microvolt = <550000>;
@@ -57,7 +60,6 @@
 		compatible = "rockchip,rk8603", "rockchip,rk8602";
 		reg = <0x43>;
 		fcs,suspend-voltage-selector = <1>;
-		regulator-compatible = "rk860x-reg";
 		regulator-name = "vdd_cpu_big1_s0";
 		regulator-always-on;
 		regulator-boot-on;
@@ -73,12 +75,15 @@
 };
 
 &i2c1 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c1m2_xfer>;
+	status = "okay";
+
 	// D3
 	vdd_npu_s0: vdd_npu_mem_s0: rk8602@42 {
 		compatible = "rockchip,rk8602";
 		reg = <0x42>;
 		vin-supply = <&vcc4v0_sys>;
-		regulator-compatible = "rk860x-reg";
 		regulator-name = "vdd_npu_s0";
 		regulator-min-microvolt = <550000>;
 		regulator-max-microvolt = <950000>;
@@ -97,21 +102,21 @@
 	status = "okay";
 	assigned-clocks = <&cru CLK_SPI2>;
 	assigned-clock-rates = <200000000>;
-	num-cs = <1>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&spi2m2_cs0 &spi2m2_pins>;
+	num-cs = <1>;
 
 	pmic@0 {
-		reg = <0x0>;
 		compatible = "rockchip,rk806";
 		spi-max-frequency = <1000000>;
+		reg = <0x0>;
 
 		interrupt-parent = <&gpio0>;
 		interrupts = <7 IRQ_TYPE_LEVEL_LOW>;
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&pmic_pins>, <&rk806_dvs1_null>,
-					<&rk806_dvs2_null>, <&rk806_dvs3_null>;
+			    <&rk806_dvs2_null>, <&rk806_dvs3_null>;
 
 		system-power-controller;
 
@@ -131,6 +136,9 @@
 		vcc14-supply = <&vcc_1v1_nldo_s3>;
 		vcca-supply = <&vcc4v0_sys>;
 
+		gpio-controller;
+		#gpio-cells = <2>;
+
 		rk806_dvs1_null: dvs1-null-pins {
 			pins = "gpio_pwrctrl1";
 			function = "pin_fun0";
@@ -147,7 +155,7 @@
 		};
 
 		regulators {
-			vdd_gpu_s0: vdd_gpu_mem_s0: DCDC_REG1 {
+			vdd_gpu_s0: vdd_gpu_mem_s0: dcdc-reg1 {
 				regulator-boot-on;
 				regulator-min-microvolt = <550000>;
 				regulator-max-microvolt = <950000>;
@@ -160,7 +168,7 @@
 				};
 			};
 
-			vdd_cpu_lit_s0: vdd_cpu_lit_mem_s0: DCDC_REG2 {
+			vdd_cpu_lit_s0: vdd_cpu_lit_mem_s0: dcdc-reg2 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-min-microvolt = <550000>;
@@ -173,7 +181,7 @@
 				};
 			};
 
-			vdd_log_s0: DCDC_REG3 {
+			vdd_log_s0: dcdc-reg3 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-min-microvolt = <675000>;
@@ -187,7 +195,7 @@
 				};
 			};
 
-			vdd_vdenc_s0: vdd_vdenc_mem_s0: DCDC_REG4 {
+			vdd_vdenc_s0: vdd_vdenc_mem_s0: dcdc-reg4 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-min-microvolt = <550000>;
@@ -200,7 +208,7 @@
 				};
 			};
 
-			vdd_ddr_s0: DCDC_REG5 {
+			vdd_ddr_s0: dcdc-reg5 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-min-microvolt = <675000>;
@@ -214,7 +222,7 @@
 				};
 			};
 
-			vdd2_ddr_s3: DCDC_REG6 {
+			vdd2_ddr_s3: dcdc-reg6 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-name = "vdd2_ddr_s3";
@@ -224,7 +232,7 @@
 				};
 			};
 
-			vcc_2v0_pldo_s3: DCDC_REG7 {
+			vcc_2v0_pldo_s3: dcdc-reg7 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-min-microvolt = <2000000>;
@@ -238,12 +246,12 @@
 				};
 			};
 
-			vcc_3v3: DCDC_REG8 {
+			vcc_3v3: dcdc-reg8 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-min-microvolt = <3300000>;
 				regulator-max-microvolt = <3300000>;
-				regulator-name = "vcc_3v3_s3";
+				regulator-name = "vcc_3v3";
 
 				regulator-state-mem {
 					regulator-on-in-suspend;
@@ -251,7 +259,7 @@
 				};
 			};
 
-			vddq_ddr_s0: DCDC_REG9 {
+			vddq_ddr_s0: dcdc-reg9 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-name = "vddq_ddr_s0";
@@ -261,7 +269,7 @@
 				};
 			};
 
-			vcc_1v8_sys: DCDC_REG10 {
+			vcc_1v8_s3: dcdc-reg10 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-min-microvolt = <1800000>;
@@ -274,7 +282,7 @@
 				};
 			};
 
-			vcca_1v8_s0: PLDO_REG1 {
+			avcc_1v8_s0: pldo-reg1 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-min-microvolt = <1800000>;
@@ -286,7 +294,7 @@
 				};
 			};
 
-			vcc_1v8: PLDO_REG2 {
+			vcc_1v8_s0: pldo-reg2 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-min-microvolt = <1800000>;
@@ -299,7 +307,7 @@
 				};
 			};
 
-			vdda_1v2_s0: PLDO_REG3 {
+			avdd_1v2_s0: pldo-reg3 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-min-microvolt = <1200000>;
@@ -311,8 +319,7 @@
 				};
 			};
 
-			// USB2, HDMI RX?
-			vcc_3v3_s0: PLDO_REG4 {
+			vcc_3v3_s0: pldo-reg4 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-min-microvolt = <3300000>;
@@ -325,7 +332,7 @@
 				};
 			};
 
-			vccio_sd_s0: PLDO_REG5 {
+			vccio_sd_s0: pldo-reg5 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-min-microvolt = <1800000>;
@@ -338,7 +345,7 @@
 				};
 			};
 
-			vcc_1v8_s3: PLDO_REG6 {
+			pldo6_s3: pldo-reg6 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-min-microvolt = <1800000>;
@@ -351,7 +358,7 @@
 				};
 			};
 
-			vdd_0v75_s3: NLDO_REG1 {
+			vdd_0v75_s3: nldo-reg1 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-min-microvolt = <750000>;
@@ -364,8 +371,7 @@
 				};
 			};
 
-			// DDR PLL
-			vdd_ddr_pll_s0: NLDO_REG2 {
+			vdd_ddr_pll_s0: nldo-reg2 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-min-microvolt = <850000>;
@@ -378,8 +384,7 @@
 				};
 			};
 
-			// USB, Video
-			vdda_0v75_s0: NLDO_REG3 {
+			avdd_0v75_s0: nldo-reg3 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-min-microvolt = <750000>;
@@ -391,7 +396,7 @@
 				};
 			};
 
-			vdd_0v85_s0: NLDO_REG4 {
+			vdd_0v85_s0: nldo-reg4 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-min-microvolt = <850000>;
@@ -403,7 +408,7 @@
 				};
 			};
 
-			vdd_0v75_s0: NLDO_REG5 {
+			vdd_0v75_s0: nldo-reg5 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-min-microvolt = <750000>;
