@@ -6,30 +6,30 @@
 // 		pcie2x1l0 (PCIE20_1)
 // 		sata1 (SATA30_1)
 
-&combphy1_ps {
-	status = "okay";
-};
+// &combphy1_ps {
+// 	status = "okay";
+// };
 
-&pcie2x1l0 {
-	pinctrl-names = "default";
-	pinctrl-0 = <&pcie20_lan_reset>;
-	reset-gpios = <&gpio3 RK_PD1 GPIO_ACTIVE_HIGH>;
-	vpcie3v3-supply = <&vcc_3v3>;
-	status = "okay";
-};
+// &pcie2x1l0 {
+// 	pinctrl-names = "default";
+// 	pinctrl-0 = <&pcie20_lan_reset>;
+// 	reset-gpios = <&gpio3 RK_PD1 GPIO_ACTIVE_HIGH>;
+// 	vpcie3v3-supply = <&vcc_3v3>;
+// 	status = "okay";
+// };
 
-&sata1 {
-	status = "disabled";
-};
+// &sata1 {
+// 	status = "disabled";
+// };
 
-&pinctrl {
-	pcie {
-		// LAN0_PE_RST-
-		pcie20_lan_reset: pcie20-lan-reset {
-			rockchip,pins = <3 RK_PD1 RK_FUNC_GPIO &pcfg_pull_none>;
-		};
-	};
-};
+// &pinctrl {
+// 	pcie {
+// 		// LAN0_PE_RST-
+// 		pcie20_lan_reset: pcie20-lan-reset {
+// 			rockchip,pins = <3 RK_PD1 RK_FUNC_GPIO &pcfg_pull_none>;
+// 		};
+// 	};
+// };
 
 //==============================================================================
 // D15, RTL8211FI
