@@ -47,3 +47,39 @@ PCIe 3.0 (PHY 0 + PHY 1)
 &sata0 {
 	status = "okay";
 };
+
+//==============================================================================
+// SMARC PCI Interfaces
+//==============================================================================
+
+&pcie30phy {
+	data-lanes = <1 2 3 4>;
+	status = "okay";
+};
+
+&pcie2x1l0 {
+	num-lanes = <1>;
+	phys = <&pcie30phy>;
+	vpcie3v3-supply = <&vcc_3v3>;
+	status = "okay";
+};
+
+&pcie2x1l1 {
+	num-lanes = <1>;
+	phys = <&pcie30phy>;
+	vpcie3v3-supply = <&vcc_3v3>;
+	status = "okay";
+};
+
+&pcie3x2 {
+	num-lanes = <1>;
+	vpcie3v3-supply = <&vcc_3v3>;
+	status = "okay";
+};
+
+&pcie3x4 {
+	num-lanes = <1>;
+	reset-gpios = <&gpio3 RK_PC6 GPIO_ACTIVE_HIGH>;
+	vpcie3v3-supply = <&vcc_3v3>;
+	status = "okay";
+};

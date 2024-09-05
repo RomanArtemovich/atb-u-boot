@@ -5,7 +5,6 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&usb20_power_pin>;
 		regulator-name = "usb20_power";
-		vin-supply = <&vcc_3v3>;
 		power-active-low;
 		regulator-always-on;
 		regulator-boot-on;
@@ -17,7 +16,6 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&usb30_power_pin>;
 		regulator-name = "usb30_power";
-		vin-supply = <&vcc_3v3>;
 		power-active-low;
 		regulator-always-on;
 		regulator-boot-on;
@@ -36,8 +34,6 @@
 	};
 };
 
-//==============================================================================
-// USB 2.0
 //==============================================================================
 &u2phy2 {
 	status = "okay";
@@ -68,21 +64,5 @@
 };
 
 &usb_host1_ohci {
-	status = "okay";
-};
-
-&usb_host2_xhci {
-	status = "okay";
-};
-
-//==============================================================================
-// USB 3.0
-//==============================================================================
-
-&combphy2_psu {
-	status = "okay";
-};
-
-&usb_host2_xhci {
 	status = "okay";
 };
