@@ -7,7 +7,7 @@
 
 #include "rk3588.dtsi"
 #include "atb-rk3588-smc-r0-power.dtsi"
-// #include "atb-rk3588-smc-r0-connectivity.dtsi"
+#include "atb-rk3588-smc-r0-connectivity.dtsi"
 #include "atb-rk3588-smc-r0-ethernet.dtsi"
 #include "atb-rk3588-smc-r0-pcie.dtsi"
 #include "atb-rk3588-smc-r0-usb.dtsi"
