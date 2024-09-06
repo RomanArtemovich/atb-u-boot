@@ -1,5 +1,11 @@
 if ROCKCHIP_RK3588
 
+config TARGET_ATB_RK3588
+	bool "ATB RK3588 board"
+	select BOARD_LATE_INIT
+	help
+	  ATB boards with RK3588 SoC.
+
 config TARGET_EVB_RK3588
 	bool "Rockchip EVB1 v10"
 	select BOARD_LATE_INIT
@@ -360,6 +366,7 @@ config ROCKCHIP_COMMON_STACK_ADDR
 config TEXT_BASE
 	default 0x00a00000
 
+source "board/atb/atb_rk3588/Kconfig"
 source "board/armsom/sige7-rk3588/Kconfig"
 source "board/edgeble/neural-compute-module-6/Kconfig"
 source "board/friendlyelec/cm3588-nas-rk3588/Kconfig"
