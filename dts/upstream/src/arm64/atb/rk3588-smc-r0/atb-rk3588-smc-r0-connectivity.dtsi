@@ -1,105 +1,87 @@
 // External SMARC interfaces
 
-//-----------------------------------------------------------------------
+//==============================================================================
 // SERIAL
-//-----------------------------------------------------------------------
+//==============================================================================
 
-// Serial 0
+// SER0
 &uart9 {
 	pinctrl-0 = <&uart9m1_xfer &uart9m1_ctsn &uart9m1_rtsn>;
-	pinctrl-names = "default";
 	status = "okay";
 };
 
-
-// Serial 2
-&uart6 {
-pinctrl-0 = <&uart6m1_xfer &uart6m1_ctsn &uart6m1_rtsn>;
-pinctrl-names = "default";
-status = "okay";
-};
-
-// Serial 3
-/*
-&uart6 {
-	pinctrl-0 = <&uart6m0_xfer>;
-	pinctrl-names = "default";
+// SER1
+&uart3 {
+	pinctrl-0 = <&uart3m0_xfer>;
 	status = "okay";
 };
-*/
 
-//-----------------------------------------------------------------------
+// SER2
+&uart6 {
+	pinctrl-0 = <&uart6m1_xfer &uart6m1_ctsn &uart6m1_rtsn>;
+	status = "okay";
+};
+
+// SER3
+// &uart6 {
+// 	pinctrl-0 = <&uart6m0_xfer>;
+// 	pinctrl-names = "default";
+// 	status = "okay";
+// };
+
+//==============================================================================
 // I2C
-//-----------------------------------------------------------------------
+//==============================================================================
 
-&i2c0 {
-  pinctrl-names = "default";
-  pinctrl-0 = <&i2c0m2_xfer>;
-  status = "okay";
-};
-
-&i2c1 {
-  pinctrl-0 = <&i2c1m2_xfer>;
-  pinctrl-names = "default";
-  status = "okay";
+// I2C_PM
+&i2c5 {
+	pinctrl-0 = <&i2c5m4_xfer>;
+	status = "okay";
 };
 
 // I2C_GP
 &i2c3 {
-  pinctrl-0 = <&i2c3m3_xfer>;
-  pinctrl-names = "default";
-  status = "okay";
-};
-
-// I2C4 - RTC
-&i2c4 {
-	clock-frequency = <400000>;
-	pinctrl-0 = <&i2c4m2_xfer>;
-	pinctrl-names = "default";
+	pinctrl-0 = <&i2c3m3_xfer>;
 	status = "okay";
 };
 
-// I2C_PM
-&i2c5 {
-  pinctrl-0 = <&i2c5m4_xfer>;
-  pinctrl-names = "default";
-  status = "okay";
-};
-
-//Camera I2C	//I2C CAM0_CK CAM0_DAT
-&i2c7 {
-	status = "okay";
-	pinctrl-names = "default";
-	pinctrl-0 = <&i2c7m0_xfer>;
-};
-
-//LCD I2C	//I2C_LCD_CK   //DDC Clock Line Used for Flat Panel Detection and Control
+// I2C_LCD
 &i2c8 {
-	status = "okay";
-	pinctrl-names = "default";
 	pinctrl-0 = <&i2c8m1_xfer>;
-
+	status = "okay";
 };
 
-//-----------------------------------------------------------------------
+// I2C_CAM0
+&i2c7 {
+	pinctrl-0 = <&i2c7m0_xfer>;
+	status = "okay";
+};
+
+// I2C_CAM1
+&i2c1 {
+	pinctrl-0 = <&i2c1m4_xfer>;
+	status = "okay";
+};
+
+//==============================================================================
 // SPI
-//-----------------------------------------------------------------------
+//==============================================================================
 
-// &spi0 {
-// 	assigned-clocks = <&cru PCLK_SPI0>;
-// 	assigned-clock-rates = <200000000>;
-// 	pinctrl-0 = <&spi0m2_cs0 &spi0m2_cs1 &spi0m2_pins>;
-// 	pinctrl-names = "default";
-// 	cs-gpios= <&gpio1 RK_PB5 GPIO_ACTIVE_LOW>,<&gpio1 RK_PB4 GPIO_ACTIVE_LOW>;
-// 	num-cs = <2>;
-// 	status = "okay";
-// };
+// SPI0
+&spi0 {
+	pinctrl-0 = <&spi0m2_cs0 &spi0m2_cs1 &spi0m2_pins>;
+	status = "okay";
 
-&spi2 {
-    status = "okay";
-	assigned-clocks = <&cru CLK_SPI2>;
-	assigned-clock-rates = <200000000>;
-	pinctrl-names = "default";
-	pinctrl-0 = <&spi2m2_cs0 &spi2m2_pins>;
-	num-cs = <1>;
+	spidev0@0 {
+		compatible = "semtech,sx1301"; // spidev
+		reg = <0>;
+	};
+
+	spidev1@1 {
+		compatible = "semtech,sx1301"; // spidev
+		reg = <1>;
+	};
 };
+
+// SPI1
+// Not used
