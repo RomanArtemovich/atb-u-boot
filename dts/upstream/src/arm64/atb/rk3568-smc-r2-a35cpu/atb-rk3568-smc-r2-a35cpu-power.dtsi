@@ -142,9 +142,12 @@
 			vdd_npu: DCDC_REG4 {
 				regulator-name = "VDD_NPU";
 				regulator-initial-mode = <0x2>;
+				regulator-init-microvolt = <900000>;
 				regulator-min-microvolt = <500000>;
 				regulator-max-microvolt = <1350000>;
 				regulator-ramp-delay = <6001>;
+				regulator-always-on;
+				regulator-boot-on;
 
 				regulator-state-mem {
 					regulator-off-in-suspend;
