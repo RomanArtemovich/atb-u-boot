@@ -5,6 +5,7 @@
 
 
 #include "rk3568.dtsi"
+#include "../atb-rk3568-throttling-config.dtsi"
 #include "atb-rk3568-smc-r2-a35cpu-connectivity.dtsi"
 #include "atb-rk3568-smc-r2-a35cpu-ethernet.dtsi"
 #include "atb-rk3568-smc-r2-a35cpu-usb.dtsi"

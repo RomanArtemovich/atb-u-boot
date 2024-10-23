@@ -5,6 +5,7 @@
 
 
 #include "rk3568.dtsi"
+#include "../atb-rk3568-throttling-config.dtsi"
 #include "atb-rk3568-mpc-r2-ethernet.dtsi"
 #include "atb-rk3568-mpc-r2-usb.dtsi"
 #include "atb-rk3568-mpc-r2-video.dtsi"
