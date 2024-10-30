@@ -123,6 +123,27 @@
 	};
 };
 
+&i2c1 {
+	pinctrl-0 = <&i2c1_xfer>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&spi3 {
+	pinctrl-0 = <&spi3m1_pins_hs &spi3m1_cs0_hs>;
+	pinctrl-names = "default";
+	num-cs = <1>;
+	status = "okay";
+
+	spidev0@0 {
+		compatible = "semtech,sx1301"; // spidev
+		reg = <0>;
+		spi-max-frequency = <24000000>;
+		spi-rx-bus-width = <1>;
+		spi-tx-bus-width = <1>;
+	};
+};
+
 &saradc {
 	vref-supply = <&vcca_1v8>;
 	status = "okay";
