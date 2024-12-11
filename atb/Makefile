@@ -31,11 +31,15 @@ all:
 	@echo "make -f atb/Makefile atb_rk3588_smc_r0"
 
 
-.PHONY: atb_rk3568_mpc_r2 \
+.PHONY:		burn_sd_card \
+		atb_rk3568_mpc_r2 \
 		atb_rk3568_smc_r2 \
 		atb_rk3568_smc_r2_uspd20k \
 		atb_rk3568_smc_r2_a35cpu \
 		atb_rk3588_smc_r0
+
+burn_sd_card:
+	python3 atb/scripts/burn_sd_card.py
 
 ################################################################################
 atb_rk3568_mpc_r2:
