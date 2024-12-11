@@ -60,7 +60,7 @@ try:
         print("\nBurn fail!")
         exit(1)
 
-    args = f"dd if={IDBLOCK} of={STORAGE} bs=512 seek=16384".split(' ')
+    args = f"dd if={UBOOT} of={STORAGE} bs=512 seek=16384".split(' ')
     result = subprocess.run(args=args, stdout=subprocess.PIPE)
     os.system("sync")
 
