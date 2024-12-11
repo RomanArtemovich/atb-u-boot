@@ -65,11 +65,6 @@
 	status = "okay";
 };
 
-// GPS
-&uart0 {
-	status = "okay";
-};
-
 // EMMC
 &sdhci {
 	bus-width = <8>;
