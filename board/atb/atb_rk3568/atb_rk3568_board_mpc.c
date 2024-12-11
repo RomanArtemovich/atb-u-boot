@@ -1,8 +1,6 @@
 #include "atb_rk3568_board.h"
 
 #define GPIO_GNSS_POWER			GPIO_TO_PIN(RK_GPIO0, RK_PC4)
-#define GPIO_GNSS_PRTRG			GPIO_TO_PIN(RK_GPIO0, RK_PC2)
-#define GPIO_GNSS_PRRSTX		GPIO_TO_PIN(RK_GPIO3, RK_PA3)
 
 void init_atb_rk3568_mpc(void)
 {
