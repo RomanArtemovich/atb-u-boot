@@ -63,6 +63,11 @@
 	pinctrl-0 = <&i2c4m1_xfer>;
 	pinctrl-names = "default";
 	status = "okay";
+
+	eeprom@50 {
+		compatible = "atmel,24c16";
+		reg = <0x50>;
+	};
 };
 
 //------------------------------------------------------------------------------
