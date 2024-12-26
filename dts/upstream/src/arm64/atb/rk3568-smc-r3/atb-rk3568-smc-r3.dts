@@ -87,3 +87,14 @@
 		clock-output-names = "rtc_32khz";
 	};
 };
+
+//==============================================================================
+// OP_STATE Pin
+&gpio4 {
+	op-state-hog {
+		gpio-hog;
+		gpios = <RK_PB1 GPIO_ACTIVE_HIGH>;
+		output-high;
+		line-name = "OP_STATE";
+	};
+};
