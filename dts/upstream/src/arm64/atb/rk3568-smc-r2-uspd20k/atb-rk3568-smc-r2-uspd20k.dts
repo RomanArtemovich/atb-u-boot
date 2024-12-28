@@ -32,6 +32,17 @@
 	chosen: chosen {
 		stdout-path = "serial0:115200n8";
 	};
+
+	gpio-leds {
+		compatible = "gpio-leds";
+		pinctrl-names = "default";
+		pinctrl-0 = <&status_led_pin>;
+
+		status_led: led-status {
+			gpios = <&gpio2 RK_PD1 GPIO_ACTIVE_LOW>;
+			linux,default-trigger = "heartbeat";
+		};
+	};
 };
 
 // console
@@ -95,16 +106,10 @@
 	status = "okay";
 };
 
-&i2c0 {
-	// D7 extern rtc
-	ds3231: rtc@68 {
-		compatible = "maxim,ds3231";
-		reg = <0x68>;
-
-		rtc_clock: rtc_clock {
-			compatible = "fixed-clock";
-			#clock-cells = <0>;
-			clock-frequency = <32768>;
+&pinctrl {
+	gpio-leds {
+		status_led_pin: status-led-pin {
+			rockchip,pins = <2 RK_PD1 RK_FUNC_GPIO &pcfg_pull_down>;
 		};
 	};
 };

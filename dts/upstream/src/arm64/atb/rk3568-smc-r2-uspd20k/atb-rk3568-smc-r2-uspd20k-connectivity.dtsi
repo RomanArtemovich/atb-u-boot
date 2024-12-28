@@ -68,23 +68,9 @@
 		reg = <0x20>;
 		#gpio-cells = <2>;
 		vcc-supply = <&vcc3v3_sys>;
-	    gpio-line-names = "SUPERCAP", "AI_PWR_ENABLE", "ETH3_PWR_ENABLE",
-            "SIES_PWR_ENABLE", "LW_PWR_ENABLE", "SIM_SELECT",
+	    gpio-line-names = "AI_PWR_ENABLE", "DIO_MCU_RESET#", "SIES_PWR_ENABLE",
+            "ETH3_PWR_ENABLE", "LW_PWR_ENABLE", "SIM_SELECT",
             "CELL_PWR_ENABLE", "ETH4_PWR_ENABLE";
-	};
-
-	// digital input GPIO expander
-	tca9534pwr@21 {
-		compatible = "nxp,pca9534";
-		gpio-controller;
-		reg = <0x21>;
-		#gpio-cells = <2>;
-		vcc-supply = <&vcc3v3_sys>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&pca9534_interrupt>;
-		interrupt-parent = <&gpio0>;
-		interrupts = <RK_PB0 IRQ_TYPE_EDGE_FALLING>;
-		gpio-line-names = "DIO1", "DIO2", "DIO3", "DIO4", "DIO5", "DIO6", "DIO7", "DIO8";
 	};
 
 	// D1 USPD20K LED
