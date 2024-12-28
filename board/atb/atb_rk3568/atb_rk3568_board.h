@@ -15,4 +15,8 @@
 void init_atb_rk3568_mpc(void);
 #endif
 
+#if defined(CONFIG_TARGET_ATB_RK3568_USPD20K)
+void init_atb_rk3568_uspd20k(void);
+#endif
+
 #endif
