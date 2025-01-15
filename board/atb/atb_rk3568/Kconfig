@@ -24,6 +24,9 @@ config TARGET_ATB_RK3568_MPC
 config TARGET_EVB_RK3568_SMC
 	bool "ATB-RK3568-SMC board"
 
+config TARGET_ATB_RK3568_USPD20K
+	bool "ATB-RK3568-USPD20K board"
+
 endchoice
 
 endif

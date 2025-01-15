@@ -93,6 +93,13 @@
 
 	status = "okay";
 
+	pcf8563: rtc@51 {
+		compatible = "nxp,pcf8563";
+		reg = <0x51>;
+		#clock-cells = <0>;
+		clock-output-names = "rtc_32khz";
+	};
+
 	// D11
 	vdd_cpu: regulator@1c {
 		compatible = "tcs,tcs452x";
