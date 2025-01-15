@@ -27,5 +27,3 @@ dd if=u-boot.itb bs=512 seek=16384 of=/dev/sdX
 dd if=idbloader.img bs=512 seek=64 of=/dev/mtdblock0
 dd if=u-boot.itb bs=512 seek=768 of=/dev/mtdblock0
 ```
-
-sudo dd if=idbloader.img bs=512 seek=64 of=/dev/sdc; sync; sudo dd if=u-boot.itb bs=512 seek=16384 of=/dev/sdc; sync
