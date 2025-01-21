@@ -17,7 +17,7 @@
 	compatible = "rockchip,rk3588";
 
 	aliases {
-		ethernet0 = &rtl8125;
+		ethernet0 = &gmac0;
 		ethernet1 = &gmac1;
 		mmc0 = &sdhci;
 		mmc1 = &sdmmc;
@@ -42,11 +42,10 @@
 // EMMC
 &sdhci {
 	bus-width = <8>;
-	cap-mmc-highspeed;
-	mmc-hs200-1_8v;
-	no-sd;
-	no-sdio;
+	max-frequency = <200000000>;
 	non-removable;
+	vmmc-supply = <&vcc_3v3_s0>;
+	vqmmc-supply = <&vcc_1v8_s0>;
 	status = "okay";
 };
 
@@ -54,39 +53,55 @@
 &sdmmc {
 	bus-width = <4>;
 	cap-sd-highspeed;
+	cd-gpios = <&gpio0 RK_PA4 GPIO_ACTIVE_LOW>;
 	disable-wp;
-	no-mmc;
-	no-sdio;
+	sd-uhs-sdr50;
+	sd-uhs-sdr104;
+	vmmc-supply = <&vcc_3v3_s0>;
+	vqmmc-supply = <&vccio_sd_s0>;
 	status = "okay";
 };
+&i2c0 {
+	bmc_cmd@5e {
+		compatible = "atmel,24c128";
+		reg = <0x5e>;
+		size = <128>;
+		pagesize = <128>;
+	};
+	bmc_dfu@5f {
+		compatible = "atmel,24c128";
+		reg = <0x5f>;
+		pagesize = <128>;
+		size = <32768>;
+	};
+};
 
-// watchdog
-&wdt {
-	status = "okay";
+&i2c8 {
+	eeprom@50 {
+		compatible = "atmel,24c16";
+		reg = <0x50>;
+	};
 };
 
 &i2c4 {
 	status = "okay";
 	pinctrl-0 = <&i2c4m2_xfer>;
 
-	// D12
 	pcf8563: rtc@51 {
-		compatible = "nxp,pcf85063a";
+		compatible = "nxp,pcf8563";
 		reg = <0x51>;
-
-		clock {
-			compatible = "fixed-clock";
-			#clock-cells = <0>;
-			clock-frequency = <32768>;
-		};
+		#clock-cells = <0>;
+		clock-output-names = "rtc_32khz";
 	};
 
-	// D30
 	tca9534: gpio@20 {
 		compatible = "nxp,pca9534";
 		reg = <0x20>;
 		gpio-controller;
 		#gpio-cells = <2>;
+
+		gpio-line-names =
+			"", "GPIO12", "GPIO13", "", "", "", "", "";
 	};
 };
 
@@ -97,4 +112,43 @@
 
 &tsadc {
 	status = "okay";
+};
+
+// watchdog
+&wdt {
+	status = "okay";
+};
+
+//==============================================================================
+// CPU
+&cpu_b0 {
+	cpu-supply = <&vdd_cpu_big0_s0>;
+};
+
+&cpu_b1 {
+	cpu-supply = <&vdd_cpu_big0_s0>;
+};
+
+&cpu_b2 {
+	cpu-supply = <&vdd_cpu_big1_s0>;
+};
+
+&cpu_b3 {
+	cpu-supply = <&vdd_cpu_big1_s0>;
+};
+
+&cpu_l0 {
+	cpu-supply = <&vdd_cpu_lit_s0>;
+};
+
+&cpu_l1 {
+	cpu-supply = <&vdd_cpu_lit_s0>;
+};
+
+&cpu_l2 {
+	cpu-supply = <&vdd_cpu_lit_s0>;
+};
+
+&cpu_l3 {
+	cpu-supply = <&vdd_cpu_lit_s0>;
 };

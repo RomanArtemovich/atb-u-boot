@@ -61,18 +61,15 @@ PCIe 3.0 (PHY 0 + PHY 1)
 	status = "okay";
 };
 
-// Used by onboard ethernet
-// &pcie2x1l0 {
-// 	num-lanes = <1>;
-// 	phys = <&pcie30phy>;
-// 	vpcie3v3-supply = <&vcc_3v3>;
-// 	status = "okay";
-// };
+&pcie2x1l0 {
+	num-lanes = <1>;
+	phys = <&pcie30phy>;
+	vpcie3v3-supply = <&vcc_3v3>;
+	status = "okay";
+};
 
 &pcie2x1l1 {
 	num-lanes = <1>;
-	// КОСТЫЛЬ! reset пин никуда не подключен
-	reset-gpios = <&gpio4 RK_PA2 GPIO_ACTIVE_HIGH>;
 	phys = <&pcie30phy>;
 	vpcie3v3-supply = <&vcc_3v3>;
 	status = "okay";
@@ -80,8 +77,6 @@ PCIe 3.0 (PHY 0 + PHY 1)
 
 &pcie3x2 {
 	num-lanes = <1>;
-	// КОСТЫЛЬ! reset пин никуда не подключен
-	reset-gpios = <&gpio4 RK_PA3 GPIO_ACTIVE_HIGH>;
 	vpcie3v3-supply = <&vcc_3v3>;
 	status = "okay";
 };
