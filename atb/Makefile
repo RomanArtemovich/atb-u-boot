@@ -7,6 +7,7 @@ TARGETS += atb_rk3568_smc_r3
 TARGETS += atb_rk3568_smc_r2_uspd20k
 TARGETS += atb_rk3568_smc_r2_a35cpu
 TARGETS += atb_rk3588_smc_r0
+TARGETS += atb_rk3588_smc_r1
 
 ################################################################################
 
@@ -130,6 +131,21 @@ atb_rk3588_smc_r0:
 	./$(RK_BIN)/ddrbin_tool rk3588 -g $(TMP)/tpl.conf $(TMP)/tpl.bin
 	sed -i 's/uart baudrate=1500000/uart baudrate=115200/g' $(TMP)/tpl.conf
 	sed -i 's/lp4_freq=2112/lp4_freq=1560/g' $(TMP)/tpl.conf
+	./$(RK_BIN)/ddrbin_tool rk3588 $(TMP)/tpl.conf $(TMP)/tpl.bin
+
+	$(BUILD_COMMAND)
+
+################################################################################
+atb_rk3588_smc_r1:
+	$(EXPORT_VARIABLES)
+
+	$(eval RK_BIN := atb/rkbin/rk3588-linux_release_v1.4.0a)
+	rm -rf $(TMP); mkdir $(TMP)
+	cp $(RK_BIN)/rk3588_bl31_v1.44.elf $(TMP)/bl31.elf
+	cp $(RK_BIN)/rk3588_ddr_lp4_2112MHz_lp5_2736MHz_v1.15.bin $(TMP)/tpl.bin
+
+	./$(RK_BIN)/ddrbin_tool rk3588 -g $(TMP)/tpl.conf $(TMP)/tpl.bin
+	sed -i 's/uart baudrate=1500000/uart baudrate=115200/g' $(TMP)/tpl.conf
 	./$(RK_BIN)/ddrbin_tool rk3588 $(TMP)/tpl.conf $(TMP)/tpl.bin
 
 	$(BUILD_COMMAND)
