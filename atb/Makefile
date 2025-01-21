@@ -1,6 +1,14 @@
 .ONESHELL: # Applies to every targets in the file!
 
 ################################################################################
+TARGETS += atb_rk3568_mpc_r2
+TARGETS += atb_rk3568_smc_r2
+TARGETS += atb_rk3568_smc_r3
+TARGETS += atb_rk3568_smc_r2_uspd20k
+TARGETS += atb_rk3568_smc_r2_a35cpu
+TARGETS += atb_rk3588_smc_r0
+
+################################################################################
 
 # timestamp of current commit (for fixed CRC of binaries)
 # compiler
@@ -23,24 +31,16 @@ endef
 # default make goal
 all:
 	@echo "usage:"
+	@printf "    make -f atb/Makefile %s\n" $(TARGETS)
 	@echo ""
-	@echo "make -f atb/Makefile atb_rk3568_mpc_r2"
-	@echo "make -f atb/Makefile atb_rk3568_smc_r2"
-	@echo "make -f atb/Makefile atb_rk3568_smc_r3"
-	@echo "make -f atb/Makefile atb_rk3568_smc_r2_uspd20k"
-	@echo "make -f atb/Makefile atb_rk3568_smc_r2_a35cpu"
-	@echo "make -f atb/Makefile atb_rk3588_smc_r0"
+	@echo "    make -f atb/Makefile burn_sd_card"
 
+.PHONY:	$(TARGETS) \
+	burn_sd_card
 
-.PHONY:		burn_sd_card \
-		atb_rk3568_mpc_r2 \
-		atb_rk3568_smc_r2 \
-		atb_rk3568_smc_r2_uspd20k \
-		atb_rk3568_smc_r2_a35cpu \
-		atb_rk3588_smc_r0
-
+################################################################################
 burn_sd_card:
-	python3 atb/scripts/burn_sd_card.py
+	@sudo python3 atb/scripts/burn_sd_card.py
 
 ################################################################################
 atb_rk3568_mpc_r2:
