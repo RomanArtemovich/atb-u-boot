@@ -21,7 +21,6 @@
 		ethernet1 = &gmac1;
 		mmc0 = &sdhci;
 		mmc1 = &sdmmc;
-		serial2 = &uart2;
 
 		serial0 = &uart2; // console
 		serial1 = &uart0;
@@ -30,6 +29,16 @@
 
 	chosen {
 		stdout-path = "serial0:115200n8";
+	};
+
+	// set MUX to eMMC
+	emmc_qspi_mux: emmc-qspi-mux {
+		regulator-boot-on;
+		regulator-always-on;
+		compatible = "regulator-fixed";
+		regulator-name = "emmc_qspi_mux";
+		gpio = <&gpio1 RK_PB0 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
 	};
 };
 
@@ -61,6 +70,7 @@
 	vqmmc-supply = <&vccio_sd_s0>;
 	status = "okay";
 };
+
 &i2c0 {
 	bmc_cmd@5e {
 		compatible = "atmel,24c128";
