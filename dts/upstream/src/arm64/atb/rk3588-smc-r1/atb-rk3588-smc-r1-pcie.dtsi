@@ -56,6 +56,30 @@ PCIe 3.0 (PHY 0 + PHY 1)
 // SMARC PCI Interfaces
 //==============================================================================
 
+/ {
+	all_pcie_reset: all-pcie-reset {
+		compatible = "regulator-fixed";
+		regulator-name = "all_pcie_reset";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-always-on;
+		regulator-boot-on;
+		pinctrl-names = "default";
+		pinctrl-0 = <&all_pcie_reset_pin>;
+		gpio = <&gpio3 RK_PC6 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+	};
+};
+
+&pinctrl {
+	pcie_reset {
+		all_pcie_reset_pin: all-pcie-reset-pin {
+			rockchip,pins = <3 RK_PC6 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+};
+
+//==============================================================================
 &pcie30phy {
 	data-lanes = <1 2 3 4>;
 	status = "okay";
@@ -64,26 +88,27 @@ PCIe 3.0 (PHY 0 + PHY 1)
 &pcie2x1l0 {
 	num-lanes = <1>;
 	phys = <&pcie30phy>;
-	vpcie3v3-supply = <&vcc_3v3>;
+	vpcie3v3-supply = <&all_pcie_reset>;
 	status = "okay";
 };
 
 &pcie2x1l1 {
 	num-lanes = <1>;
 	phys = <&pcie30phy>;
-	vpcie3v3-supply = <&vcc_3v3>;
+	vpcie3v3-supply = <&all_pcie_reset>;
 	status = "okay";
 };
 
 &pcie3x2 {
 	num-lanes = <1>;
-	vpcie3v3-supply = <&vcc_3v3>;
+	phys = <&pcie30phy>;
+	vpcie3v3-supply = <&all_pcie_reset>;
 	status = "okay";
 };
 
 &pcie3x4 {
 	num-lanes = <1>;
-	reset-gpios = <&gpio3 RK_PC6 GPIO_ACTIVE_HIGH>;
-	vpcie3v3-supply = <&vcc_3v3>;
+	phys = <&pcie30phy>;
+	vpcie3v3-supply = <&all_pcie_reset>;
 	status = "okay";
 };
