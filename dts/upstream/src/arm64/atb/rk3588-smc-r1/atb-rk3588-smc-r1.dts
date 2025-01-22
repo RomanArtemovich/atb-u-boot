@@ -130,6 +130,17 @@
 };
 
 //==============================================================================
+// OP_STATE Pin
+&gpio4 {
+	op-state-hog {
+		gpio-hog;
+		gpios = <RK_PA3 GPIO_ACTIVE_HIGH>;
+		output-high;
+		line-name = "OP_STATE";
+	};
+};
+
+//==============================================================================
 // CPU
 &cpu_b0 {
 	cpu-supply = <&vdd_cpu_big0_s0>;
