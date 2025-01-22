@@ -2,8 +2,6 @@
 
 / {
 	aliases {
-		// eMMC
-		mmc0 = &sdhci;
 		// uSD
 		mmc1 = &sdmmc;
 		// QSPI
@@ -11,7 +9,7 @@
 	};
 
 	chosen {
-		u-boot,spl-boot-order = "same-as-spl", &sdmmc, &sdhci;
+		u-boot,spl-boot-order = "same-as-spl", &spi_nor, &sdmmc;
 	};
 
 	dmc {
@@ -25,33 +23,73 @@
 	};
 };
 
-&cru {
+//==============================================================================
+// Console
+&uart2 {
+	bootph-all;
+	clock-frequency = <24000000>;
+};
+
+&uart2m0_xfer {
 	bootph-all;
 };
 
-&emmc_bus8 {
+//==============================================================================
+// SD Card
+&sdmmc {
+	bootph-pre-ram;
+	bootph-some-ram;
+	u-boot,spl-fifo-mode;
+};
+
+&sdmmc_bus4 {
 	bootph-pre-ram;
 	bootph-some-ram;
 };
 
-&emmc_clk {
+&sdmmc_clk {
 	bootph-pre-ram;
 	bootph-some-ram;
 };
 
-&emmc_cmd {
+&sdmmc_cmd {
 	bootph-pre-ram;
 	bootph-some-ram;
 };
 
-&emmc_data_strobe {
+&sdmmc_det {
 	bootph-pre-ram;
 	bootph-some-ram;
 };
 
-&emmc_rstnout {
+//==============================================================================
+// QSPI
+&sfc {
+	bootph-pre-ram;
+	u-boot,spl-sfc-no-dma;
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+
+	spi_nor: flash@0 {
+		bootph-pre-ram;
+		compatible = "jedec,spi-nor";
+		reg = <0>;
+		spi-max-frequency = <24000000>;
+		spi-rx-bus-width = <4>;
+		spi-tx-bus-width = <1>;
+	};
+};
+
+&fspim0_pins {
 	bootph-pre-ram;
 	bootph-some-ram;
+};
+
+//==============================================================================
+
+&cru {
+	bootph-all;
 };
 
 &ioc {
@@ -97,62 +135,7 @@
 	bootph-some-ram;
 };
 
-&sdhci {
-	bootph-pre-ram;
-	bootph-some-ram;
-	u-boot,spl-fifo-mode;
-};
-
-&sdmmc {
-	bootph-pre-ram;
-	bootph-some-ram;
-	u-boot,spl-fifo-mode;
-};
-
-&sdmmc_bus4 {
-	bootph-pre-ram;
-	bootph-some-ram;
-};
-
-&sdmmc_clk {
-	bootph-pre-ram;
-	bootph-some-ram;
-};
-
-&sdmmc_cmd {
-	bootph-pre-ram;
-	bootph-some-ram;
-};
-
-&sdmmc_det {
-	bootph-pre-ram;
-	bootph-some-ram;
-};
-
-&fspim0_pins {
-	bootph-pre-ram;
-	bootph-some-ram;
-};
-
-&sfc {
-	u-boot,spl-sfc-no-dma;
-
-	flash@0 {
-		bootph-pre-ram;
-		bootph-some-ram;
-	};
-};
-
 &sys_grf {
-	bootph-all;
-};
-
-&uart2 {
-	bootph-all;
-	clock-frequency = <24000000>;
-};
-
-&uart2m0_xfer {
 	bootph-all;
 };
 
