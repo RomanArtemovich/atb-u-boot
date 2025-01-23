@@ -49,17 +49,24 @@
 //------------------------------------------------------------------------------
 
 // I2C_PM - internal pmic
-&i2c0 {
-	pinctrl-0 = <&i2c0_xfer>;
-	pinctrl-names = "default";
-	status = "okay";
-};
+// &i2c0 {
+// 	pinctrl-0 = <&i2c0_xfer>;
+// 	pinctrl-names = "default";
+// 	status = "okay";
+// };
 
 &i2c1 {
 	pinctrl-0 = <&i2c1_xfer>;
 	pinctrl-names = "default";
 	clock-frequency = <100000>;
 	status = "okay";
+
+	pcf8563: rtc@51 {
+		compatible = "nxp,pcf8563";
+		reg = <0x51>;
+		#clock-cells = <0>;
+		clock-output-names = "rtc_32khz";
+	};
 
 	// GPIO expander
 	tca9534pwr@20 {
@@ -109,13 +116,18 @@
 		vcc-supply = <&vcc3v3_sys>;
 	};
 
+    eeprom@30 {
+        compatible = "atmel,24c512";
+        reg = <0x30>; // 0x50
+    };
+
 	// D6 i2c eeprom
-	eeprom@50 {
-		compatible = "atmel,24c16";
-		reg = <0x50>;
+  	eeprom@56 {
+		compatible = "atmel,24c04";
+		reg = <0x56>;
 		pagesize = <16>;
-		size = <2048>; /* 16 Kbit = 2048 bytes */
-		bank-width = <1>;
+		size = <512>; /* 16 Kbit = 512 bytes */
+		// bank-width = <1>;
 	};
 };
 
@@ -135,4 +147,8 @@
 	pinctrl-0 = <&i2c4m1_xfer>;
 	pinctrl-names = "default";
 	status = "okay";
+    eeprom@50 {
+        compatible = "atmel,24c512";
+        reg = <0x50>; // 0x50
+    };
 };
