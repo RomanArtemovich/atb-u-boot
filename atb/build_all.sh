@@ -7,9 +7,11 @@ OUTPUT_DIR='atb/release'
 TARGETS=()
 TARGETS+=('atb_rk3568_mpc_r2')
 TARGETS+=('atb_rk3568_smc_r2')
+TARGETS+=('atb_rk3568_smc_r3')
 TARGETS+=('atb_rk3568_smc_r2_uspd20k')
 TARGETS+=('atb_rk3568_smc_r2_a35cpu')
 TARGETS+=('atb_rk3588_smc_r0')
+TARGETS+=('atb_rk3588_smc_r1')
 
 ################################################################################
 

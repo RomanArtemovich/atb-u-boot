@@ -1,0 +1,114 @@
+// Rockchip RK3588 TRM V1.0-Part2-20220309.pdf
+// Chapter 16 Multiple Protocol PHY Subsystem
+// 16.2 Block Diagram
+
+/*
+Combo PIPE PHY0 - 0xFEE00000
+	combphy0_ps
+		pcie2x1l2 (PCIE20_0)
+		sata0 (SATA30_0)
+
+Combo PIPE PHY1 - 0xFEE10000
+	combphy1_ps:
+		pcie2x1l0 (PCIE20_1)
+		sata1 (SATA30_1)
+
+
+Combo PIPE PHY2 - 0xFEE20000
+	combphy2_psu:
+		pcie2x1l1 (PCIE20_2)
+		sata2 (SATA30_2)
+		usbhost3_0
+			usbhost_dwc3_0
+
+PCIe 3.0 (PHY 0 + PHY 1)
+	pcie30phy:
+		pcie3x2
+		pcie3x4
+*/
+
+//==============================================================================
+// SMARC SATA Interface
+//==============================================================================
+
+// Combo PIPE PHY0 - 0xFEE00000
+// 	combphy0_ps
+// 		pcie2x1l2 (PCIE20_0)
+// 		sata0 (SATA30_0)
+
+&combphy0_ps {
+	status = "okay";
+};
+
+&pcie2x1l2 {
+	status = "disabled";
+};
+
+&sata0 {
+	status = "okay";
+
+	// Need for "snps,dwc-ahci" U-Boot driver
+	phys = <&combphy0_ps PHY_TYPE_SATA>;
+	phy-names = "sata-phy";
+};
+
+//==============================================================================
+// SMARC PCI Interfaces
+//==============================================================================
+
+/ {
+	all_pcie_reset: all-pcie-reset {
+		compatible = "regulator-fixed";
+		regulator-name = "all_pcie_reset";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-always-on;
+		regulator-boot-on;
+		pinctrl-names = "default";
+		pinctrl-0 = <&all_pcie_reset_pin>;
+		gpio = <&gpio3 RK_PC6 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+	};
+};
+
+&pinctrl {
+	pcie_reset {
+		all_pcie_reset_pin: all-pcie-reset-pin {
+			rockchip,pins = <3 RK_PC6 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+};
+
+//==============================================================================
+&pcie30phy {
+	data-lanes = <1 2 3 4>;
+	status = "okay";
+};
+
+&pcie2x1l0 {
+	num-lanes = <1>;
+	phys = <&pcie30phy>;
+	vpcie3v3-supply = <&all_pcie_reset>;
+	status = "okay";
+};
+
+&pcie2x1l1 {
+	num-lanes = <1>;
+	phys = <&pcie30phy>;
+	vpcie3v3-supply = <&all_pcie_reset>;
+	status = "okay";
+};
+
+&pcie3x2 {
+	num-lanes = <1>;
+	phys = <&pcie30phy>;
+	vpcie3v3-supply = <&all_pcie_reset>;
+	status = "okay";
+};
+
+&pcie3x4 {
+	num-lanes = <1>;
+	phys = <&pcie30phy>;
+	vpcie3v3-supply = <&all_pcie_reset>;
+	status = "okay";
+};
