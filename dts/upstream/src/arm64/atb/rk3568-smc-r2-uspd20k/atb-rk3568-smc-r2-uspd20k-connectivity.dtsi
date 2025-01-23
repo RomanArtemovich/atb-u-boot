@@ -75,9 +75,9 @@
 		reg = <0x20>;
 		#gpio-cells = <2>;
 		vcc-supply = <&vcc3v3_sys>;
-	    gpio-line-names = "AI_PWR_ENABLE", "DIO_MCU_RESET#", "SIES_PWR_ENABLE",
-            "ETH3_PWR_ENABLE", "LW_PWR_ENABLE", "SIM_SELECT",
-            "CELL_PWR_ENABLE", "ETH4_PWR_ENABLE";
+		gpio-line-names = "AI_PWR_ENABLE", "DIO_MCU_RESET#", "SIES_PWR_ENABLE",
+				"ETH3_PWR_ENABLE", "LW_PWR_ENABLE", "SIM_SELECT",
+				"CELL_PWR_ENABLE", "ETH4_PWR_ENABLE";
 	};
 
 	// D1 USPD20K LED
@@ -116,13 +116,13 @@
 		vcc-supply = <&vcc3v3_sys>;
 	};
 
-    eeprom@30 {
-        compatible = "atmel,24c512";
-        reg = <0x30>; // 0x50
-    };
+	eeprom@30 {
+		compatible = "atmel,24c512";
+		reg = <0x30>; // 0x50
+	};
 
 	// D6 i2c eeprom
-  	eeprom@56 {
+	eeprom@56 {
 		compatible = "atmel,24c04";
 		reg = <0x56>;
 		pagesize = <16>;
@@ -134,9 +134,6 @@
 &pinctrl {
 	pca9534 {
 		pca9534_interrupt: pca9534_interrupt {
-/*
-			SOM.DI_EXP_INT# <-> P1 <-> SMB_ALERT_
-*/
 			rockchip,pins = <0 RK_PB0 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
@@ -147,8 +144,8 @@
 	pinctrl-0 = <&i2c4m1_xfer>;
 	pinctrl-names = "default";
 	status = "okay";
-    eeprom@50 {
-        compatible = "atmel,24c512";
-        reg = <0x50>; // 0x50
-    };
+	eeprom@50 {
+		compatible = "atmel,24c512";
+		reg = <0x50>; // 0x50
+	};
 };
