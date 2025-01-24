@@ -12,4 +12,21 @@ config SYS_CONFIG_NAME
 config BOARD_SPECIFIC_OPTIONS # dummy
 	def_bool y
 
+choice
+	prompt "ATB-RK3568 board select"
+
+config TARGET_ATB_RK3568_DEFAULT
+	bool "ATB-RK3568 default board"
+
+config TARGET_ATB_RK3568_MPC
+	bool "ATB-RK3568-MPC board"
+
+config TARGET_EVB_RK3568_SMC
+	bool "ATB-RK3568-SMC board"
+
+config TARGET_ATB_RK3568_USPD20K
+	bool "ATB-RK3568-USPD20K board"
+
+endchoice
+
 endif
