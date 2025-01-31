@@ -5,6 +5,7 @@ TARGETS += atb_rk3568_mpc_r2
 TARGETS += atb_rk3568_smc_r2
 TARGETS += atb_rk3568_smc_r3
 TARGETS += atb_rk3568_smc_r2_uspd20k
+TARGETS += atb_rk3568_smc_r3_uspd20k
 TARGETS += atb_rk3568_smc_r2_a35cpu
 TARGETS += atb_rk3568_smc_r3_a35cpu
 TARGETS += atb_rk3588_smc_r0
@@ -98,6 +99,20 @@ atb_rk3568_smc_r3:
 
 ################################################################################
 atb_rk3568_smc_r2_uspd20k:
+	$(EXPORT_VARIABLES)
+
+	rm -rf $(TMP); mkdir $(TMP)
+	cp $(RK_BIN)/rk3568_bl31_v1.44.elf $(TMP)/bl31.elf
+	cp $(RK_BIN)/rk3568_ddr_1560MHz_v1.23.bin $(TMP)/tpl.bin
+
+	$(DDRBIN_TOOL) rk3568 -g $(TMP)/tpl.conf $(TMP)/tpl.bin
+	sed -i 's/uart baudrate=1500000/uart baudrate=115200/g' $(TMP)/tpl.conf
+	$(DDRBIN_TOOL) rk3568 $(TMP)/tpl.conf $(TMP)/tpl.bin
+
+	$(BUILD_COMMAND)
+
+################################################################################
+atb_rk3568_smc_r3_uspd20k:
 	$(EXPORT_VARIABLES)
 
 	rm -rf $(TMP); mkdir $(TMP)
