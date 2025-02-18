@@ -21,15 +21,25 @@ void init_atb_rk3568_uspd20k(void)
 
 		gpio_free(GPIO_STATUS_GREEN);
 		//--------------------------------------------------------------
+		ret = gpio_request(GPIO_STATUS_RED, "GPIO_STATUS_RED");
+		if(ret != 0)
+			break;
+
+		ret = gpio_direction_output(GPIO_STATUS_RED, 0);
+		if(ret != 0)
+			break;
+
+		gpio_free(GPIO_STATUS_RED);
+		//--------------------------------------------------------------
 		ret = gpio_request(GPIO_SUCAP_CH_DIS, "GPIO_SUCAP_CH_DIS");
 		if(ret != 0)
 			break;
 
-		ret = gpio_direction_output(GPIO_STATUS_GREEN, 1);
+		ret = gpio_direction_output(GPIO_SUCAP_CH_DIS, 1);
 		if(ret != 0)
 			break;
 
-		gpio_free(GPIO_STATUS_GREEN);
+		gpio_free(GPIO_SUCAP_CH_DIS);
 		//--------------------------------------------------------------
 
 		log_info("Init ATB-RK3568-USPD20K SUCCESS\n");
