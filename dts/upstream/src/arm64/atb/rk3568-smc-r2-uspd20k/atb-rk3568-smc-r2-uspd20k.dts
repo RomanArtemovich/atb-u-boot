@@ -56,17 +56,6 @@
 	pinctrl-names = "default";
 	status = "okay";
 	current-speed = <115200>;
-	
-	// gnss {
-	// 	compatible = "u-blox,neo-8";
-	// 	vcc-supply = <&vcc3v3_sys>;
-	// 	timepulse-gpios = <&gpio4 RK_PB2 GPIO_ACTIVE_HIGH>;
-	// 	//enable-gpios = <&gpio4 RK_PA6 GPIO_ACTIVE_HIGH>;
-	// 	pinctrl-names = "default";
-	// 	pinctrl-0 = <&gnss_en_pin &gnss_pps_pin>;
-	// 	current-speed = <115200;
-	// 	status = "okay";
-	// };
 };
 
 // EMMC
@@ -104,6 +93,78 @@
 	rockchip,hw-tshut-mode = <1>;
 	rockchip,hw-tshut-polarity = <0>;
 	status = "okay";
+};
+
+&gpio2 {
+	gpio-line-names =
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"LED_STATUS_RED",
+		"LED_STATUS_GRN",
+		"",
+		"",
+		"",
+		"",
+		"";
+};
+
+&gpio4 {
+	gpio-line-names =
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"SUCAP_CH_DIS",
+		"",
+		"",
+		"",
+		"",
+		"";
 };
 
 &pinctrl {
