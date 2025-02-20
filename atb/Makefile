@@ -49,6 +49,11 @@ burn_sd_card:
 	@sudo python3 atb/scripts/burn_sd_card.py
 
 ################################################################################
+release:
+	@bash atb/build_all.sh $(TARGETS)
+	@python3 atb/generate_burn_file.py $(TARGETS)
+
+################################################################################
 atb_rk3568_mpc_r2:
 	$(EXPORT_VARIABLES)
 
