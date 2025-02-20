@@ -2,25 +2,19 @@
 
 set -e
 
+MAINLINE_VERSION='2024.10'
 OUTPUT_DIR='atb/release'
 
 TARGETS=()
-TARGETS+=('atb_rk3568_mpc_r2')
-TARGETS+=('atb_rk3568_smc_r2')
-TARGETS+=('atb_rk3568_smc_r3')
-TARGETS+=('atb_rk3568_smc_r2_uspd20k')
-TARGETS+=('atb_rk3568_smc_r2_a35cpu')
-TARGETS+=('atb_rk3568_smc_r3_a35cpu')
-TARGETS+=('atb_rk3588_smc_r0')
-TARGETS+=('atb_rk3588_smc_r1')
+for arg in "$@"; do TARGETS+=($arg); done
 
 ################################################################################
 
 # Get release version
 export CROSS_COMPILE=aarch64-linux-gnu-
+make clean mrproper distclean
 make ${TARGETS[0]}_defconfig
-make ubootrelease
-RELEASE_VERSION=$(make ubootrelease)
+RELEASE_VERSION=$(make ubootrelease | grep "$MAINLINE_VERSION")
 
 # Prepare output folder
 rm -rf $OUTPUT_DIR
