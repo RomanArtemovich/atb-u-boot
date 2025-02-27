@@ -5,6 +5,7 @@
 #define SUCAP_CH_DIS	"SUCAP_CH_DIS"
 #define LED_STATUS_RED	"LED_STATUS_RED"
 #define LED_STATUS_GRN	"LED_STATUS_GRN"
+#define AI_PWR_ENABLE	"AI_PWR_ENABLE"
 
 
 void init_atb_rk3568_uspd20k(void)
@@ -12,7 +13,7 @@ void init_atb_rk3568_uspd20k(void)
 	do
 	{
 		int ret;
-		struct gpio_desc sucap_ch_dis, eth3_pwr_enable, eth4_pwr_enable, led_status_red, led_status_grn;
+		struct gpio_desc sucap_ch_dis, eth3_pwr_enable, eth4_pwr_enable, led_status_red, led_status_grn, ai_pwr_enable;
 
 		ret = gpio_request_by_line_name(NULL, SUCAP_CH_DIS, &sucap_ch_dis, GPIOD_IS_OUT);
 		if(ret != 0) {
@@ -43,6 +44,12 @@ void init_atb_rk3568_uspd20k(void)
 			log_err("could not find GPIO with label %s\n", LED_STATUS_GRN);
 			break;
 		}
+		
+		ret = gpio_request_by_line_name(NULL, AI_PWR_ENABLE, &ai_pwr_enable, GPIOD_IS_OUT);
+		if(ret != 0) {
+			log_err("could not find GPIO with label %s\n", AI_PWR_ENABLE);
+			break;
+		}
 
 
 		dm_gpio_set_value(&sucap_ch_dis, 1);
@@ -50,6 +57,7 @@ void init_atb_rk3568_uspd20k(void)
 		dm_gpio_set_value(&eth4_pwr_enable, 1);
 		dm_gpio_set_value(&led_status_red, 0);
 		dm_gpio_set_value(&led_status_grn, 1);
+		dm_gpio_set_value(&ai_pwr_enable, 1);
 
 		log_info("Init ATB-RK3568-USPD20K SUCCESS\n");
 		return;
