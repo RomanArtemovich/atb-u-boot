@@ -148,8 +148,8 @@
 	pinctrl-names = "default";
 	status = "okay";
 	// D68 C0_A
-	eeprom@50 {
+	eeprom@31 {
 		compatible = "atmel,24c512";
-		reg = <0x50>; // 0x50
+		reg = <0x31>; // 0x31
 	};
 };
