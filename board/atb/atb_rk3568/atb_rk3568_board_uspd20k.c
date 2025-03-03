@@ -55,8 +55,8 @@ void init_atb_rk3568_uspd20k(void)
 		dm_gpio_set_value(&sucap_ch_dis, 1);
 		dm_gpio_set_value(&eth3_pwr_enable, 1);
 		dm_gpio_set_value(&eth4_pwr_enable, 1);
-		dm_gpio_set_value(&led_status_red, 0);
-		dm_gpio_set_value(&led_status_grn, 1);
+		dm_gpio_set_value(&led_status_red, 1);
+		dm_gpio_set_value(&led_status_grn, 0);
 		dm_gpio_set_value(&ai_pwr_enable, 1);
 
 		log_info("Init ATB-RK3568-USPD20K SUCCESS\n");
