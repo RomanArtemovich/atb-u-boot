@@ -97,21 +97,18 @@
 	status = "okay";
 	pinctrl-0 = <&i2c4m2_xfer>;
 
-	pcf8563: rtc@51 {
+	rtc: rtc@51 {
 		compatible = "nxp,pcf8563";
 		reg = <0x51>;
 		#clock-cells = <0>;
 		clock-output-names = "rtc_32khz";
 	};
 
-	tca9534: gpio@20 {
+	i2c_gpio: gpio@20 {
 		compatible = "nxp,pca9534";
 		reg = <0x20>;
 		gpio-controller;
 		#gpio-cells = <2>;
-
-		gpio-line-names =
-			"", "GPIO12", "GPIO13", "", "", "", "", "";
 	};
 };
 
@@ -173,3 +170,6 @@
 &cpu_l3 {
 	cpu-supply = <&vdd_cpu_lit_s0>;
 };
+
+//==============================================================================
+#include "atb-rk3588-smc-r1-gpio-names.dtsi"
