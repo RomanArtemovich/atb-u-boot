@@ -13,6 +13,7 @@
 #include "atb-rk3568-smc-r3-pcie.dtsi"
 #include "atb-rk3568-smc-r3-wireless.dtsi"
 #include "atb-rk3568-smc-r3-power.dtsi"
+#include "atb-rk3568-smc-r3-gpio-names.dtsi"
 
 / {
 	model = "atb-rk3568-smc-r3";
