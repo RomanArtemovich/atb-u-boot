@@ -13,5 +13,6 @@ static void setup_board_env(void)
 int rk_board_late_init(void)
 {
 	log_info("ATB RK3588 board late init ...\n");
+	setup_board_env();
 	return 0;
 }
