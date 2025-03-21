@@ -1,0 +1,187 @@
+// External SMARC interfaces
+
+//------------------------------------------------------------------------------
+// SERIAL RS485
+//------------------------------------------------------------------------------
+
+// X7
+&uart0 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart0_xfer &uart0_rtsn>;
+	rts-gpios = <&gpio0 RK_PC4 GPIO_ACTIVE_HIGH>;
+	dma-names = "tx", "rx";
+};
+
+// X11
+&uart1 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart1m1_xfer &uart1m1_rtsn>;
+	rts-gpios = <&gpio4 RK_PB6 GPIO_ACTIVE_HIGH>;
+	dma-names = "tx", "rx";
+};
+
+// X6
+&uart3 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart3m0_xfer &uart3m0_rtsn>;
+	rts-gpios = <&gpio1 RK_PA2 GPIO_ACTIVE_HIGH>;
+	dma-names = "tx", "rx";
+};
+
+// X10
+&uart4 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart4m0_xfer &uart4m0_rtsn>;
+	rts-gpios = <&gpio1 RK_PA5 GPIO_ACTIVE_HIGH>;
+	dma-names = "tx", "rx";
+};
+
+// X8
+&uart5 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart5m1_xfer>;
+	status = "okay";
+	dma-names = "tx", "rx";
+};
+
+
+//------------------------------------------------------------------------------
+// I2C
+//------------------------------------------------------------------------------
+
+&i2c1 {
+	pinctrl-0 = <&i2c1_xfer>;
+	pinctrl-names = "default";
+	clock-frequency = <100000>;
+	status = "okay";
+
+	// D3, onboard RTC
+	pcf8563: rtc@51 {
+		compatible = "nxp,pcf8563";
+		reg = <0x51>;
+		#clock-cells = <0>;
+		clock-output-names = "rtc_32khz";
+	};
+
+	// D7, GPIO expander
+	tca9534pwr@20 {
+		compatible = "nxp,pca9534";
+		gpio-controller;
+		reg = <0x20>;
+		#gpio-cells = <2>;
+		vcc-supply = <&vcc3v3_sys>;
+		gpio-line-names = "AI_PWR_ENABLE", "DIO_MCU_RESET#", "SIES_PWR_ENABLE",
+				"ETH3_PWR_ENABLE", "LW_PWR_ENABLE", "SIM_SELECT",
+				"CELL_PWR_ENABLE", "ETH4_PWR_ENABLE";
+		// line_eth3 {
+		// 	gpio-hog;
+		// 	gpios = <3 GPIO_ACTIVE_HIGH>;
+		// 	output-high;
+		// 	line-name = "ETH3_PWR_ENABLE";
+		// };
+		// line_eth4 {
+		// 	gpio-hog;
+		// 	gpios = <7 GPIO_ACTIVE_HIGH>;
+		// 	output-high;
+		// 	line-name = "ETH4_PWR_ENABLE";
+		// };
+	};
+
+	// LED D1
+	tca9534pwr@22 {
+		compatible = "nxp,pca9534";
+		gpio-controller;
+		reg = <0x22>;
+		#gpio-cells = <2>;
+		vcc-supply = <&vcc3v3_sys>;
+		gpio-line-names = "LED_DIO7_G", "LED_DIO7_R", "LED_DIO8_G",
+				"LED_DIO8_R", "LED_DIO5_G", "LED_DIO5_R",
+				"LED_DIO6_G", "LED_DIO6_R";
+	};
+
+	// LED D2
+	tca9534pwr@23 {
+		compatible = "nxp,pca9534";
+		gpio-controller;
+		reg = <0x23>;
+		#gpio-cells = <2>;
+		vcc-supply = <&vcc3v3_sys>;
+		gpio-line-names = "LED_DIO3_G", "LED_DIO3_R", "LED_DIO4_G",
+				"LED_DIO4_R", "LED_DIO1_G", "LED_DIO1_R",
+				"LED_DIO2_G", "LED_DIO2_R";
+	};
+
+	// LED D3
+	tca9534pwr@24 {
+		compatible = "nxp,pca9534";
+		gpio-controller;
+		reg = <0x24>;
+		#gpio-cells = <2>;
+		vcc-supply = <&vcc3v3_sys>;
+		gpio-line-names = "LED_AI2_R", "LED_AI2_G", "LED_AI1_R",
+				"LED_AI1_G", "LED_AI4_R", "LED_AI4_G",
+				"LED_AI3_R", "LED_AI3_G";
+	};
+
+	// LED D4
+	tca9534pwr@27 {
+		compatible = "nxp,pca9534";
+		gpio-controller;
+		reg = <0x27>;
+		#gpio-cells = <2>;
+		vcc-supply = <&vcc3v3_sys>;
+		gpio-line-names = "LED_ACTIVE_R","LED_ACTIVE_G", "LED_ERROR_R",
+				"LED_ERROR_G", "LED_LTE_G", "LED_LTE_R",
+				"LED_LTE_LPWAN_G", "LED_LTE_LPWAN_R";
+	};
+
+	// D85 C0_DIO
+	eeprom@30 {
+		compatible = "atmel,24c512";
+		reg = <0x30>; // 0x50
+	};
+
+	// D9 i2c eeprom
+	eeprom@56 {
+		compatible = "atmel,24c04";
+		reg = <0x56>;
+		pagesize = <16>;
+		size = <512>; /* 16 Kbit = 512 bytes */
+		// bank-width = <1>;
+	};
+};
+
+&i2c0 {
+	pinctrl-0 = <&i2c0_xfer>;
+	pinctrl-names = "default";
+	status = "okay";
+	// BMC command
+	bmc_cmd@5e {
+		compatible = "atmel,24c128";
+		reg = <0x5e>;
+		size = <128>;
+		pagesize = <128>;
+	};
+	// BMC DFU
+	bmc_dfu@5f {
+		compatible = "atmel,24c128";
+		reg = <0x5f>;
+		pagesize = <128>;
+		size = <32768>;
+	};
+};
+
+&i2c4 {
+	pinctrl-0 = <&i2c4m1_xfer>;
+	pinctrl-names = "default";
+	status = "okay";
+	// D68 C0_A
+	eeprom@50 {
+		compatible = "atmel,24c512";
+		reg = <0x50>; // 0x50
+	};
+};
