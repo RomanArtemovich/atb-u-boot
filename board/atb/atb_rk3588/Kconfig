@@ -9,4 +9,12 @@ config SYS_VENDOR
 config SYS_CONFIG_NAME
 	default "atb_rk3588"
 
+choice
+	prompt "ATB-RK3588 board select"
+
+config TARGET_ATB_RK3588_SMC
+	bool "ATB-RK3588-SMC board"
+
+endchoice
+
 endif
