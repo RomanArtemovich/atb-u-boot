@@ -426,8 +426,8 @@ static int rockchip_pcie_parse_dt(struct udevice *dev)
 	ret = gpio_request_by_name(dev, "reset-gpios", 0,
 				   &priv->rst_gpio, GPIOD_IS_OUT);
 	if (ret) {
-		dev_warn(dev, "failed to find reset-gpios property\n");
-		// return ret;
+		dev_err(dev, "failed to find reset-gpios property\n");
+		return ret;
 	}
 
 	ret = reset_get_bulk(dev, &priv->rsts);
