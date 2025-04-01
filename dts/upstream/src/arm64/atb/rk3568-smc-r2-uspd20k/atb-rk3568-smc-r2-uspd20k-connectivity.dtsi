@@ -141,7 +141,7 @@
 	eeprom@4f {
 		compatible = "atmel,24c512";
 		reg = <0x4f>; // 0x4f
-		size = <1024>;
+		size = <65536>;
 		pagesize = <512>;
 	};
 
@@ -173,7 +173,7 @@
 	eeprom@4f {
 		compatible = "atmel,24c512";
 		reg = <0x4f>; // 0x4f
-		size = <1024>;
+		size = <65536>;
 		pagesize = <512>;
 	};
 };
