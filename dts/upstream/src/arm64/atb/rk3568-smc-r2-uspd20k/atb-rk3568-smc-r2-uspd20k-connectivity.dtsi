@@ -132,17 +132,17 @@
 	// 	compatible = "atmel,24c512";
 	// 	reg = <0x30>; // 0x50
 	// };
-	eeprom@4e {
+	dio_cmd@4e {
 		compatible = "atmel,24c512";
 		reg = <0x4e>; // 0x4e
-		size = <1024>;
-		pagesize = <512>;
+		size = <256>;
+		pagesize = <256>;
 	};
-	eeprom@4f {
+	dio_dfu@4f {
 		compatible = "atmel,24c512";
 		reg = <0x4f>; // 0x4f
 		size = <65536>;
-		pagesize = <512>;
+		pagesize = <256>;
 	};
 
 	// D9 i2c eeprom
@@ -164,16 +164,16 @@
 	// 	compatible = "atmel,24c512";
 	// 	reg = <0x31>; // 0x31
 	// };
-	eeprom@4e {
+	ai_cmd@4e {
 		compatible = "atmel,24c512";
 		reg = <0x4e>; // 0x4e
-		size = <1024>;
-		pagesize = <512>;
+		size = <256>;
+		pagesize = <256>;
 	};
-	eeprom@4f {
+	ai_dfu@4f {
 		compatible = "atmel,24c512";
 		reg = <0x4f>; // 0x4f
 		size = <65536>;
-		pagesize = <512>;
+		pagesize = <256>;
 	};
 };
