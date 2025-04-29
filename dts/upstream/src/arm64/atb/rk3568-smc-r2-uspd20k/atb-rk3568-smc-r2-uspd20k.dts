@@ -17,11 +17,8 @@
 	compatible = "rockchip,rk3568";
 
 	aliases {
-		ethernet0 = &rtl8125_0;
-		ethernet1 = &rtl8125_1;
-		ethernet2 = &gmac0;
-		ethernet3 = &gmac1;
-
+		ethernet0 = &gmac0;
+		ethernet1 = &gmac1;
 		mmc0 = &sdhci;
 		mmc1 = &sdmmc0;
 		mmc2 = &sdmmc1;
