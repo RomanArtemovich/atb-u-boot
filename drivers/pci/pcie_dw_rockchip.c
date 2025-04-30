@@ -291,8 +291,10 @@ static int rk_pcie_link_up(struct rk_pcie *priv)
 	rk_pcie_enable_debug(priv);
 
 	/* Reset the device */
+	#ifndef CONFIG_TARGET_ATB_RK3588_SMC
 	if (dm_gpio_is_valid(&priv->rst_gpio))
 		dm_gpio_set_value(&priv->rst_gpio, 0);
+	#endif
 
 	/* Enable LTSSM */
 	rk_pcie_enable_ltssm(priv);
@@ -305,8 +307,10 @@ static int rk_pcie_link_up(struct rk_pcie *priv)
 	 * from RC, so enabling LTSSM is the just right place to release #PERST.
 	 */
 	mdelay(100);
+	#ifndef CONFIG_TARGET_ATB_RK3588_SMC
 	if (dm_gpio_is_valid(&priv->rst_gpio))
 		dm_gpio_set_value(&priv->rst_gpio, 1);
+	#endif
 
 	/* Check if the link is up or not */
 	for (retries = 0; retries < 10; retries++) {
@@ -423,12 +427,14 @@ static int rockchip_pcie_parse_dt(struct udevice *dev)
 
 	dev_dbg(dev, "CFG address is 0x%p\n", priv->dw.cfg_base);
 
+	#ifndef CONFIG_TARGET_ATB_RK3588_SMC
 	ret = gpio_request_by_name(dev, "reset-gpios", 0,
 				   &priv->rst_gpio, GPIOD_IS_OUT);
 	if (ret) {
-		dev_warn(dev, "failed to find reset-gpios property\n");
-		// return ret;
+		dev_err(dev, "failed to find reset-gpios property\n");
+		return ret;
 	}
+	#endif
 
 	ret = reset_get_bulk(dev, &priv->rsts);
 	if (ret) {
@@ -469,7 +475,9 @@ rockchip_pcie_parse_dt_err_supply_regulator:
 rockchip_pcie_parse_dt_err_clk_get_bulk:
 	reset_release_bulk(&priv->rsts);
 rockchip_pcie_parse_dt_err_reset_get_bulk:
+	#ifndef CONFIG_TARGET_ATB_RK3588_SMC
 	dm_gpio_free(dev, &priv->rst_gpio);
+	#endif
 	return ret;
 }
 
@@ -518,7 +526,9 @@ static int rockchip_pcie_probe(struct udevice *dev)
 rockchip_pcie_probe_err_init_port:
 	clk_release_bulk(&priv->clks);
 	reset_release_bulk(&priv->rsts);
+	#ifndef CONFIG_TARGET_ATB_RK3588_SMC
 	dm_gpio_free(dev, &priv->rst_gpio);
+	#endif
 
 	return ret;
 }

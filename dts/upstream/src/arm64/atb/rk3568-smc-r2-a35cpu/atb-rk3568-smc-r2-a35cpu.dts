@@ -8,10 +8,10 @@
 #include "../atb-rk3568-throttling-config.dtsi"
 #include "atb-rk3568-smc-r2-a35cpu-connectivity.dtsi"
 #include "atb-rk3568-smc-r2-a35cpu-ethernet.dtsi"
-#include "atb-rk3568-smc-r2-a35cpu-usb.dtsi"
-#include "atb-rk3568-smc-r2-a35cpu-video.dtsi"
+// #include "atb-rk3568-smc-r2-a35cpu-usb.dtsi"
+// #include "atb-rk3568-smc-r2-a35cpu-video.dtsi"
 #include "atb-rk3568-smc-r2-a35cpu-pcie.dtsi"
-#include "atb-rk3568-smc-r2-a35cpu-wireless.dtsi"
+// #include "atb-rk3568-smc-r2-a35cpu-wireless.dtsi"
 #include "atb-rk3568-smc-r2-a35cpu-power.dtsi"
 #include "atb-rk3568-smc-r2-a35cpu-canfd.dtsi"
 

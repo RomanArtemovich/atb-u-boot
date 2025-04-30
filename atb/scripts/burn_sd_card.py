@@ -16,7 +16,7 @@ try:
     print("----------------------------------------")
     print("Storage list:")
 
-    args = "lsblk -O --nodeps -e7 --json".split(' ')
+    args = "lsblk -O --nodeps -e7 -A --json".split(' ')
     result = subprocess.run(args=args, stdout=subprocess.PIPE)
 
     lsblk = json.loads(result.stdout.decode("utf-8"))

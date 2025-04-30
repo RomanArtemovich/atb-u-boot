@@ -1,0 +1,199 @@
+/dts-v1/;
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/leds/common.h>
+#include <dt-bindings/pinctrl/rockchip.h>
+
+
+#include "rk3568.dtsi"
+#include "../atb-rk3568-throttling-config.dtsi"
+#include "atb-rk3568-smc-r3-uspd20k-connectivity.dtsi"
+#include "atb-rk3568-smc-r3-uspd20k-ethernet.dtsi"
+#include "atb-rk3568-smc-r3-uspd20k-usb.dtsi"
+#include "atb-rk3568-smc-r3-uspd20k-pcie.dtsi"
+#include "atb-rk3568-smc-r3-uspd20k-power.dtsi"
+
+/ {
+	model = "atb-rk3568-smc-r3-uspd20k";
+	compatible = "rockchip,rk3568";
+
+	aliases {
+		ethernet0 = &gmac0;
+		ethernet1 = &gmac1;
+		mmc0 = &sdhci;
+		mmc1 = &sdmmc0;
+		mmc2 = &sdmmc1;
+		mmc3 = &sdmmc2;
+
+		serial0 = &uart2; // console
+		serial1 = &uart0;
+		serial2 = &uart1;
+	};
+
+	chosen: chosen {
+		stdout-path = "serial0:115200n8";
+	};
+
+	gpio-leds {
+		compatible = "gpio-leds";
+		pinctrl-names = "default";
+		pinctrl-0 = <&status_led_pin>;
+
+		status_led: led-status {
+			gpios = <&gpio2 RK_PD1 GPIO_ACTIVE_LOW>;
+			linux,default-trigger = "heartbeat";
+		};
+	};
+};
+
+// console
+&uart2 {
+	status = "okay";
+};
+
+// GNSS
+&uart9 {
+	pinctrl-0 = <&uart9m2_xfer>;
+	pinctrl-names = "default";
+	status = "okay";
+	current-speed = <115200>;
+};
+
+// EMMC
+&sdhci {
+	bus-width = <8>;
+	max-frequency = <200000000>;
+	non-removable;
+	pinctrl-names = "default";
+	pinctrl-0 = <&emmc_bus8 &emmc_clk &emmc_cmd &emmc_datastrobe>;
+	vmmc-supply = <&vcc3v3>;
+	vqmmc-supply = <&vcc_1v8>;
+	status = "okay";
+};
+
+// SD Card
+&sdmmc0 {
+	bus-width = <4>;
+	cap-sd-highspeed;
+	cd-gpios = <&gpio0 RK_PA4 GPIO_ACTIVE_LOW>;
+	disable-wp;
+	pinctrl-names = "default";
+	pinctrl-0 = <&sdmmc0_bus4 &sdmmc0_clk &sdmmc0_cmd &sdmmc0_det>;
+	sd-uhs-sdr50;
+	vmmc-supply = <&vcc3v3>;
+	vqmmc-supply = <&vccio_sd>;
+	status = "okay";
+};
+
+&saradc {
+	vref-supply = <&vcca_1v8>;
+	status = "okay";
+};
+
+&tsadc {
+	rockchip,hw-tshut-mode = <1>;
+	rockchip,hw-tshut-polarity = <0>;
+	status = "okay";
+};
+
+&i2c0 {
+	bmc_cmd_data@5e {
+		compatible = "atmel,24c512";
+		reg = <0x5e>;
+		pagesize = <128>;
+		size = <1024>;
+	};
+
+	bmc_dfu@5f {
+		compatible = "atmel,24c512";
+		reg = <0x5f>;
+		pagesize = <128>;
+		size = <65535>;
+	};
+};
+
+&gpio2 {
+	gpio-line-names =
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"LED_STATUS_RED",
+		"LED_STATUS_GRN",
+		"",
+		"",
+		"",
+		"",
+		"";
+};
+
+&gpio4 {
+	gpio-line-names =
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"",
+		"SUCAP_CH_DIS",
+		"",
+		"",
+		"",
+		"",
+		"";
+	// OP_STATE Pin
+	op-state-hog {
+		gpio-hog;
+		gpios = <RK_PB1 GPIO_ACTIVE_HIGH>;
+		output-high;
+		line-name = "OP_STATE";
+	};
+};
+
+&pinctrl {
+	gpio-leds {
+		status_led_pin: status-led-pin {
+			rockchip,pins = <2 RK_PD1 RK_FUNC_GPIO &pcfg_pull_down>;
+		};
+	};
+};
