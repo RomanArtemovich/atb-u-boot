@@ -77,18 +77,6 @@
 		gpio-line-names = "AI_PWR_ENABLE", "DIO_MCU_RESET#", "SIES_PWR_ENABLE",
 				"ETH3_PWR_ENABLE", "LW_PWR_ENABLE", "SIM_SELECT",
 				"CELL_PWR_ENABLE", "ETH4_PWR_ENABLE";
-		// line_eth3 {
-		// 	gpio-hog;
-		// 	gpios = <3 GPIO_ACTIVE_HIGH>;
-		// 	output-high;
-		// 	line-name = "ETH3_PWR_ENABLE";
-		// };
-		// line_eth4 {
-		// 	gpio-hog;
-		// 	gpios = <7 GPIO_ACTIVE_HIGH>;
-		// 	output-high;
-		// 	line-name = "ETH4_PWR_ENABLE";
-		// };
 	};
 
 	// LED D1
@@ -139,10 +127,17 @@
 				"LED_LTE_LPWAN_G", "LED_LTE_LPWAN_R";
 	};
 
-	// D85 C0_DIO
-	eeprom@30 {
+	dio_cmd@4e {
 		compatible = "atmel,24c512";
-		reg = <0x30>; // 0x50
+		reg = <0x4e>; // 0x4e
+		size = <256>;
+		pagesize = <256>;
+	};
+	dio_dfu@4f {
+		compatible = "atmel,24c512";
+		reg = <0x4f>; // 0x4f
+		size = <65536>;
+		pagesize = <256>;
 	};
 
 	// D9 i2c eeprom
@@ -165,9 +160,17 @@
 	pinctrl-0 = <&i2c4m1_xfer>;
 	pinctrl-names = "default";
 	status = "okay";
-	// D68 C0_A
-	eeprom@50 {
+
+	ai_cmd@4e {
 		compatible = "atmel,24c512";
-		reg = <0x50>; // 0x50
+		reg = <0x4e>; // 0x4e
+		size = <256>;
+		pagesize = <256>;
+	};
+	ai_dfu@4f {
+		compatible = "atmel,24c512";
+		reg = <0x4f>; // 0x4f
+		size = <65536>;
+		pagesize = <256>;
 	};
 };
