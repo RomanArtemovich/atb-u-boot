@@ -127,11 +127,6 @@
 				"LED_LTE_LPWAN_G", "LED_LTE_LPWAN_R";
 	};
 
-	// D85 C0_DIO
-	// eeprom@30 {
-	// 	compatible = "atmel,24c512";
-	// 	reg = <0x30>; // 0x50
-	// };
 	dio_cmd@4e {
 		compatible = "atmel,24c512";
 		reg = <0x4e>; // 0x4e
@@ -155,15 +150,17 @@
 	};
 };
 
+&i2c0 {
+	pinctrl-0 = <&i2c0_xfer>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
 &i2c4 {
 	pinctrl-0 = <&i2c4m1_xfer>;
 	pinctrl-names = "default";
 	status = "okay";
-	// D68 C0_A
-	// eeprom@31 {
-	// 	compatible = "atmel,24c512";
-	// 	reg = <0x31>; // 0x31
-	// };
+
 	ai_cmd@4e {
 		compatible = "atmel,24c512";
 		reg = <0x4e>; // 0x4e
