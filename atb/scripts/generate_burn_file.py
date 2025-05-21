@@ -3,7 +3,7 @@ import sys
 import base64
 import hashlib
 
-MAINLINE_VERSION="2024.10"
+MAINLINE_VERSION="2025.04"
 
 OUTPUT_DIR="atb/release"
 OUTPUT_FILE = f"{OUTPUT_DIR}/burn-atb-uboot.sh"
