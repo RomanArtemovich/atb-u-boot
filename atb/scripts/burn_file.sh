@@ -1,10 +1,12 @@
 ################################################################################
 MEMORY+=('QSPI_Flash')
 MEMORY+=('eMMC')
+MEMORY+=('SD_Card')
 
 declare -A MEMORY_ARR
 MEMORY_ARR['QSPI_Flash']="/dev/mtdblock0"
 MEMORY_ARR['eMMC']="/dev/mmcblk0"
+MEMORY_ARR['SD_Card']="/dev/mmcblk1"
 
 ################################################################################
 clear
