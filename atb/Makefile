@@ -55,8 +55,8 @@ burn_sd_card:
 
 ################################################################################
 release:
-	@bash atb/build_all.sh $(TARGETS)
-	@python3 atb/generate_burn_file.py $(TARGETS)
+	@bash atb/scripts/build_all.sh $(TARGETS)
+	@python3 atb/scripts/generate_burn_file.py $(TARGETS)
 
 ################################################################################
 atb_rk3568_mpc_r2:

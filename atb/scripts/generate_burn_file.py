@@ -7,7 +7,7 @@ MAINLINE_VERSION="2024.10"
 
 OUTPUT_DIR="atb/release"
 OUTPUT_FILE = f"{OUTPUT_DIR}/burn-atb-uboot.sh"
-TEMPLATE_FILE = "atb/burn_file.sh"
+TEMPLATE_FILE = "atb/scripts/burn_file.sh"
 
 def write_line(line: str):
     with open(OUTPUT_FILE, "a", encoding="utf-8") as file:
