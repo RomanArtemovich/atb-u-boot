@@ -21,7 +21,6 @@
 		ethernet1 = &gmac1;
 		mmc0 = &sdhci;
 		mmc1 = &sdmmc;
-		serial2 = &uart2;
 
 		serial0 = &uart2; // console
 		serial1 = &uart0;
@@ -55,8 +54,7 @@
 	bus-width = <4>;
 	cap-sd-highspeed;
 	disable-wp;
-	no-mmc;
-	no-sdio;
+	no-1-8-v;
 	status = "okay";
 };
 
