@@ -8,8 +8,14 @@
 
 from argparse import ArgumentParser, FileType
 from os.path import basename, splitext
-from Cryptodome.PublicKey import RSA
-from Cryptodome.Util.number import inverse
+
+try:
+    from Cryptodome.PublicKey import RSA
+    from Cryptodome.Util.number import inverse
+except ImportError:
+    from Crypto.PublicKey import RSA
+    from Crypto.Util.number import inverse
+
 
 def int_to_bytestr(n, length=None):
     if not length:

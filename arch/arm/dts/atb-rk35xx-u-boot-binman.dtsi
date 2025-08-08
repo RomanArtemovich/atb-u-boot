@@ -36,6 +36,8 @@
 			fit,external-offset = <CONFIG_FIT_EXTERNAL_OFFSET>;
 			fit,align = <512>;
 			offset = <CONFIG_SPL_PAD_TO>;
+			/* Enable FIT signing via mkimage when keys are provided */
+			fit,sign;
 			images {
 				u-boot {
 					description = "U-Boot";
@@ -51,6 +53,11 @@
 
 					hash {
 						algo = "sha256";
+					};
+
+					signature {
+						algo = "sha256,rsa2048";
+						key-name-hint = "private_key";
 					};
 				};
 
@@ -72,6 +79,10 @@
 						algo = "sha256";
 					};
 
+					signature {
+						algo = "sha256,rsa2048";
+						key-name-hint = "private_key";
+					};
 				};
 
 				@tee-SEQ {
@@ -93,6 +104,10 @@
 						algo = "sha256";
 					};
 
+					signature {
+						algo = "sha256,rsa2048";
+						key-name-hint = "private_key";
+					};
 				};
 
 				@fdt-SEQ {
@@ -104,6 +119,10 @@
 						algo = "sha256";
 					};
 
+					signature {
+						algo = "sha256,rsa2048";
+						key-name-hint = "private_key";
+					};
 				};
 			};
 
@@ -114,6 +133,16 @@
 					fdt = "fdt-SEQ";
 					fit,firmware = "atf-1", "u-boot";
 					fit,loadables;
+
+					hash {
+						algo = "sha256";
+					};
+
+					signature {
+						algo = "sha256,rsa2048";
+						key-name-hint = "private_key";
+						sign-images = "firmware", "loadables", "fdt";
+					};
 				};
 			};
 		};

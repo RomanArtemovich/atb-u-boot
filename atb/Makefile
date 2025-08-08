@@ -32,6 +32,11 @@ define EXPORT_VARIABLES
 endef
 
 define BUILD_COMMAND
+	openssl genrsa -out private_key.pem 2048
+	openssl rsa -in private_key.pem -pubout -out public_key.pem
+	python3 tools/key2dtsi.py -c -s public_key.pem dts/upstream/src/arm64/atb/public-key.dtsi
+	cp private_key.pem private_key.key # for binman
+	
 	$(MAKE) clean mrproper distclean
 	ln -s configs/$@_defconfig defconfig
 	make $@_defconfig
